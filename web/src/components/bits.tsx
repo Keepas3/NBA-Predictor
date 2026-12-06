@@ -1,0 +1,194 @@
+import { useEffect, useId, useState } from "react";
+import type { KeyboardEvent, ReactNode, SyntheticEvent } from "react";
+import { Link } from "react-router";
+import type { TeamInfo } from "../api";
+import { useMeta } from "../api";
+import { inkOn, pct } from "../format";
+
+export function useTeams(): Record<string, TeamInfo> {
+  const meta = useMeta();
+  const out: Record<string, TeamInfo> = {};
+  for (const t of meta.data?.teams ?? []) out[t.abbr] = t;
+  return out;
+}
+
+export function TeamChip({ abbr, link = true, size = "md" }: { abbr: string; link?: boolean; size?: "sm" | "md" | "lg" }) {
+  const teams = useTeams();
+  const t = teams[abbr];
+  const bg = t?.color ? `#${t.color}` : "#666";
+  const chip = (
+    <span className={`chip chip-${size}`} style={{ background: bg, color: inkOn(t?.color ?? null) }} title={t?.name ?? abbr}>
+      {abbr}
+    </span>
+  );
+  return link ? <Link to={`/team/${abbr}`} className="chip-link">{chip}</Link> : chip;
+}
+
+// ESPN's logo server, resized on the fly (the full-size files are ~45 KB each).
+const LOGOS = "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba";
+
+/** The team's logo (ESPN's dark-background version in dark mode). Decorative unless `alt` is given,
+ * i.e. shown next to the team's name or abbreviation. If the image can't load: the colour chip when the
+ * logo stands alone, otherwise a dot in the team colour. */
+export function TeamLogo({ abbr, size = 22, alt = "" }: { abbr: string; size?: number; alt?: string }) {
+  const [failed, setFailed] = useState(false);
+  const teams = useTeams();
+  if (failed) {
+    if (alt) return <TeamChip abbr={abbr} size="sm" link={false} />;
+    const dot = Math.round(size * 0.6);
+    return <span className="logo-dot" style={{ width: dot, height: dot, background: teams[abbr]?.color ? `#${teams[abbr].color}` : "var(--axis)" }} />;
+  }
+  const px = size > 32 ? 160 : 64; // two fixed sizes, so the browser cache is shared across pages
+  const src = (dir: string) => `${LOGOS}/${dir}/${abbr.toLowerCase()}.png&w=${px}&h=${px}`;
+  return (
+    <picture className="team-logo" style={{ width: size, height: size }}>
+      <source media="(prefers-color-scheme: dark)" srcSet={src("500-dark")} />
+      <img src={src("500")} width={size} height={size} alt={alt} loading="lazy" onError={() => setFailed(true)} />
+    </picture>
+  );
+}
+
+/** Logo plus a label: the abbreviation ("BOS"), short name ("Celtics"), full name, or nothing.
+ * `link` makes it go to the team's page. The full name shows on hover. */
+export function TeamMark({ abbr, size = 20, label = "abbr", link = false, className = "" }: {
+  abbr: string;
+  size?: number;
+  label?: "abbr" | "short" | "full" | "none";
+  link?: boolean;
+  className?: string;
+}) {
+  const teams = useTeams();
+  const t = teams[abbr];
+  const text = label === "abbr" ? abbr : label === "short" ? (t?.short ?? abbr) : label === "full" ? (t?.name ?? abbr) : null;
+  const props = { className: `team-mark ${className}`, title: t?.name ?? abbr, "aria-label": text ? undefined : (t?.name ?? abbr) };
+  const inner = (
+    <>
+      <TeamLogo abbr={abbr} size={size} />
+      {text && <span className="team-mark-text">{text}</span>}
+    </>
+  );
+  return link ? <Link to={`/team/${abbr}`} {...props}>{inner}</Link> : <span {...props}>{inner}</span>;
+}
+
+const TIP_WIDTH = 240;
+/** Closes whichever column tip is open, so only one shows at a time. */
+let closeOpenTip: (() => void) | null = null;
+
+/** A column heading that explains itself: on hover, on tap (it takes focus) and on keyboard focus.
+ * The box is fixed-positioned so scrolling tables don't clip it; Escape or scrolling closes it.
+ * With `onClick` it is a button (a sortable column). */
+export function ColTip({ label, tip, onClick }: { label: ReactNode; tip: ReactNode; onClick?: () => void }) {
+  const id = useId();
+  const [pos, setPos] = useState<{ left: number; top: number } | null>(null);
+  const show = (e: SyntheticEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const left = Math.min(Math.max(r.left + r.width / 2 - TIP_WIDTH / 2, 8), window.innerWidth - TIP_WIDTH - 8);
+    if (closeOpenTip && closeOpenTip !== hide) closeOpenTip();
+    closeOpenTip = hide;
+    setPos({ left, top: r.bottom + 6 });
+  };
+  function hide() {
+    setPos(null);
+  }
+  useEffect(() => {
+    if (!pos) return;
+    window.addEventListener("scroll", hide, true);
+    window.addEventListener("resize", hide);
+    return () => {
+      window.removeEventListener("scroll", hide, true);
+      window.removeEventListener("resize", hide);
+    };
+  }, [pos]);
+  const props = {
+    "aria-describedby": id,
+    onMouseEnter: show,
+    onMouseLeave: hide,
+    onFocus: show,
+    onBlur: hide,
+    onKeyDown: (e: KeyboardEvent) => e.key === "Escape" && hide(),
+  };
+  const box = (
+    <span id={id} role="tooltip" className="col-tip-text" hidden={!pos} style={pos ? { ...pos, width: TIP_WIDTH } : undefined}>
+      {tip}
+    </span>
+  );
+  return onClick ? (
+    <button type="button" className="col-tip col-tip-btn" onClick={onClick} {...props}>
+      {label}
+      {box}
+    </button>
+  ) : (
+    <span className="col-tip" tabIndex={0} {...props}>
+      {label}
+      {box}
+    </span>
+  );
+}
+
+export function TeamName({ abbr }: { abbr: string }) {
+  const teams = useTeams();
+  return <>{teams[abbr]?.short ?? abbr}</>;
+}
+
+/** Two-sided bar: away share on the left, home share on the right. Only the favourite
+ * wears its team colour (two teams' colours often clash); the other side is neutral. */
+export function WinBar({ pHome, away, home }: { pHome: number; away: string; home: string }) {
+  const teams = useTeams();
+  const fav = pHome >= 0.5 ? home : away;
+  const favColor = teams[fav]?.color ? `#${teams[fav].color}` : "var(--series-1)";
+  const awayColor = fav === away ? favColor : "var(--neutral-bar)";
+  const homeColor = fav === home ? favColor : "var(--neutral-bar)";
+  return (
+    <div className="winbar" role="img" aria-label={`${away} ${pct(1 - pHome)}, ${home} ${pct(pHome)}`}>
+      <div className="winbar-labels">
+        <span className={pHome < 0.5 ? "fav" : ""}><TeamLogo abbr={away} size={16} /> {pct(1 - pHome)}</span>
+        <span className={pHome >= 0.5 ? "fav" : ""}>{pct(pHome)} <TeamLogo abbr={home} size={16} /></span>
+      </div>
+      <div className="winbar-track">
+        <div style={{ width: `${(1 - pHome) * 100}%`, background: awayColor }} />
+        <div style={{ width: `${pHome * 100}%`, background: homeColor }} />
+      </div>
+    </div>
+  );
+}
+
+export function LockBadge({ lock }: { lock: "early" | "final" | null }) {
+  if (!lock) return null;
+  const title =
+    lock === "final"
+      ? "Locked 40 to 5 minutes before tip with the latest injury report. This is the forecast that gets graded."
+      : "Locked up to 24 hours before tip. Graded only if the final lock was missed.";
+  return (
+    <span className={`badge badge-${lock}`} title={title}>
+      {lock === "final" ? "Locked" : "Early lock"}
+    </span>
+  );
+}
+
+export function GradeMark({ correct }: { correct: boolean }) {
+  return correct ? (
+    <span className="grade grade-good" title="Picked the winner">✓ Right</span>
+  ) : (
+    <span className="grade grade-bad" title="Picked the loser">✗ Wrong</span>
+  );
+}
+
+export function Loading({ what = "Loading" }: { what?: string }) {
+  return <div className="muted pad">{what}…</div>;
+}
+
+export function Failed({ error }: { error: unknown }) {
+  return <div className="error pad">Couldn't load this ({String((error as Error)?.message ?? error)}).</div>;
+}
+
+export function StatusPill({ status }: { status: string | null }) {
+  if (!status) return null;
+  const s = status.toLowerCase();
+  const cls = s === "out" || s === "suspension" ? "critical" : s === "doubtful" ? "serious" : "warning";
+  const icon = cls === "critical" ? "✕" : "!";
+  return (
+    <span className={`status status-${cls}`}>
+      <span aria-hidden>{icon}</span> {status}
+    </span>
+  );
+}

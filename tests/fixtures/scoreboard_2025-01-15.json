@@ -1,0 +1,2069 @@
+{
+"leagues": [
+{
+"season": {
+"year": 2025,
+"startDate": "2024-09-24T07:00Z",
+"endDate": "2025-06-27T06:59Z",
+"displayName": "2024-25",
+"type": {
+"id": "2",
+"type": 2,
+"name": "Regular Season",
+"abbreviation": "reg"
+}
+},
+"calendar": [
+"2024-10-04T07:00Z",
+"2024-10-05T07:00Z",
+"2024-10-06T07:00Z",
+"2024-10-07T07:00Z",
+"2024-10-08T07:00Z",
+"2024-10-09T07:00Z",
+"2024-10-10T07:00Z",
+"2024-10-11T07:00Z",
+"2024-10-12T07:00Z",
+"2024-10-13T07:00Z",
+"2024-10-14T07:00Z",
+"2024-10-15T07:00Z",
+"2024-10-16T07:00Z",
+"2024-10-17T07:00Z",
+"2024-10-18T07:00Z",
+"2024-10-22T07:00Z",
+"2024-10-23T07:00Z",
+"2024-10-24T07:00Z",
+"2024-10-25T07:00Z",
+"2024-10-26T07:00Z",
+"2024-10-27T07:00Z",
+"2024-10-28T07:00Z",
+"2024-10-29T07:00Z",
+"2024-10-30T07:00Z",
+"2024-10-31T07:00Z",
+"2024-11-01T07:00Z",
+"2024-11-02T07:00Z",
+"2024-11-03T07:00Z",
+"2024-11-04T08:00Z",
+"2024-11-06T08:00Z",
+"2024-11-07T08:00Z",
+"2024-11-08T08:00Z",
+"2024-11-09T08:00Z",
+"2024-11-10T08:00Z",
+"2024-11-11T08:00Z",
+"2024-11-12T08:00Z",
+"2024-11-13T08:00Z",
+"2024-11-14T08:00Z",
+"2024-11-15T08:00Z",
+"2024-11-16T08:00Z",
+"2024-11-17T08:00Z",
+"2024-11-18T08:00Z",
+"2024-11-19T08:00Z",
+"2024-11-20T08:00Z",
+"2024-11-21T08:00Z",
+"2024-11-22T08:00Z",
+"2024-11-23T08:00Z",
+"2024-11-24T08:00Z",
+"2024-11-25T08:00Z",
+"2024-11-26T08:00Z",
+"2024-11-27T08:00Z",
+"2024-11-29T08:00Z",
+"2024-11-30T08:00Z",
+"2024-12-01T08:00Z",
+"2024-12-02T08:00Z",
+"2024-12-03T08:00Z",
+"2024-12-04T08:00Z",
+"2024-12-05T08:00Z",
+"2024-12-06T08:00Z",
+"2024-12-07T08:00Z",
+"2024-12-08T08:00Z",
+"2024-12-09T08:00Z",
+"2024-12-10T08:00Z",
+"2024-12-11T08:00Z",
+"2024-12-12T08:00Z",
+"2024-12-13T08:00Z",
+"2024-12-14T08:00Z",
+"2024-12-15T08:00Z",
+"2024-12-16T08:00Z",
+"2024-12-17T08:00Z",
+"2024-12-19T08:00Z",
+"2024-12-20T08:00Z",
+"2024-12-21T08:00Z",
+"2024-12-22T08:00Z",
+"2024-12-23T08:00Z",
+"2024-12-25T08:00Z",
+"2024-12-26T08:00Z",
+"2024-12-27T08:00Z",
+"2024-12-28T08:00Z",
+"2024-12-29T08:00Z",
+"2024-12-30T08:00Z",
+"2024-12-31T08:00Z",
+"2025-01-01T08:00Z",
+"2025-01-02T08:00Z",
+"2025-01-03T08:00Z",
+"2025-01-04T08:00Z",
+"2025-01-05T08:00Z",
+"2025-01-06T08:00Z",
+"2025-01-07T08:00Z",
+"2025-01-08T08:00Z",
+"2025-01-09T08:00Z",
+"2025-01-10T08:00Z",
+"2025-01-11T08:00Z",
+"2025-01-12T08:00Z",
+"2025-01-13T08:00Z",
+"2025-01-14T08:00Z",
+"2025-01-15T08:00Z",
+"2025-01-16T08:00Z",
+"2025-01-17T08:00Z",
+"2025-01-18T08:00Z",
+"2025-01-19T08:00Z",
+"2025-01-20T08:00Z",
+"2025-01-21T08:00Z",
+"2025-01-22T08:00Z",
+"2025-01-23T08:00Z",
+"2025-01-24T08:00Z",
+"2025-01-25T08:00Z",
+"2025-01-26T08:00Z",
+"2025-01-27T08:00Z",
+"2025-01-28T08:00Z",
+"2025-01-29T08:00Z",
+"2025-01-30T08:00Z",
+"2025-01-31T08:00Z",
+"2025-02-01T08:00Z",
+"2025-02-02T08:00Z",
+"2025-02-03T08:00Z",
+"2025-02-04T08:00Z",
+"2025-02-05T08:00Z",
+"2025-02-06T08:00Z",
+"2025-02-07T08:00Z",
+"2025-02-08T08:00Z",
+"2025-02-09T08:00Z",
+"2025-02-10T08:00Z",
+"2025-02-11T08:00Z",
+"2025-02-12T08:00Z",
+"2025-02-13T08:00Z",
+"2025-02-16T08:00Z",
+"2025-02-19T08:00Z",
+"2025-02-20T08:00Z",
+"2025-02-21T08:00Z",
+"2025-02-22T08:00Z",
+"2025-02-23T08:00Z",
+"2025-02-24T08:00Z",
+"2025-02-25T08:00Z",
+"2025-02-26T08:00Z",
+"2025-02-27T08:00Z",
+"2025-02-28T08:00Z",
+"2025-03-01T08:00Z",
+"2025-03-02T08:00Z",
+"2025-03-03T08:00Z",
+"2025-03-04T08:00Z",
+"2025-03-05T08:00Z",
+"2025-03-06T08:00Z",
+"2025-03-07T08:00Z",
+"2025-03-08T08:00Z",
+"2025-03-09T08:00Z",
+"2025-03-10T07:00Z",
+"2025-03-11T07:00Z",
+"2025-03-12T07:00Z",
+"2025-03-13T07:00Z",
+"2025-03-14T07:00Z",
+"2025-03-15T07:00Z",
+"2025-03-16T07:00Z",
+"2025-03-17T07:00Z",
+"2025-03-18T07:00Z",
+"2025-03-19T07:00Z",
+"2025-03-20T07:00Z",
+"2025-03-21T07:00Z",
+"2025-03-22T07:00Z",
+"2025-03-23T07:00Z",
+"2025-03-24T07:00Z",
+"2025-03-25T07:00Z",
+"2025-03-26T07:00Z",
+"2025-03-27T07:00Z",
+"2025-03-28T07:00Z",
+"2025-03-29T07:00Z",
+"2025-03-30T07:00Z",
+"2025-03-31T07:00Z",
+"2025-04-01T07:00Z",
+"2025-04-02T07:00Z",
+"2025-04-03T07:00Z",
+"2025-04-04T07:00Z",
+"2025-04-05T07:00Z",
+"2025-04-06T07:00Z",
+"2025-04-07T07:00Z",
+"2025-04-08T07:00Z",
+"2025-04-09T07:00Z",
+"2025-04-10T07:00Z",
+"2025-04-11T07:00Z",
+"2025-04-13T07:00Z",
+"2025-04-15T07:00Z",
+"2025-04-16T07:00Z",
+"2025-04-18T07:00Z",
+"2025-04-19T07:00Z",
+"2025-04-20T07:00Z",
+"2025-04-21T07:00Z",
+"2025-04-22T07:00Z",
+"2025-04-23T07:00Z",
+"2025-04-24T07:00Z",
+"2025-04-25T07:00Z",
+"2025-04-26T07:00Z",
+"2025-04-27T07:00Z",
+"2025-04-28T07:00Z",
+"2025-04-29T07:00Z",
+"2025-04-30T07:00Z",
+"2025-05-01T07:00Z",
+"2025-05-02T07:00Z",
+"2025-05-03T07:00Z",
+"2025-05-04T07:00Z",
+"2025-05-05T07:00Z",
+"2025-05-06T07:00Z",
+"2025-05-07T07:00Z",
+"2025-05-08T07:00Z",
+"2025-05-09T07:00Z",
+"2025-05-10T07:00Z",
+"2025-05-11T07:00Z",
+"2025-05-12T07:00Z",
+"2025-05-13T07:00Z",
+"2025-05-14T07:00Z",
+"2025-05-15T07:00Z",
+"2025-05-16T07:00Z",
+"2025-05-18T07:00Z",
+"2025-05-20T07:00Z",
+"2025-05-21T07:00Z",
+"2025-05-22T07:00Z",
+"2025-05-23T07:00Z",
+"2025-05-24T07:00Z",
+"2025-05-25T07:00Z",
+"2025-05-26T07:00Z",
+"2025-05-27T07:00Z",
+"2025-05-28T07:00Z",
+"2025-05-29T07:00Z",
+"2025-05-31T07:00Z",
+"2025-06-05T07:00Z",
+"2025-06-08T07:00Z",
+"2025-06-11T07:00Z",
+"2025-06-13T07:00Z",
+"2025-06-16T07:00Z",
+"2025-06-19T07:00Z",
+"2025-06-22T07:00Z"
+]
+}
+],
+"day": null,
+"events": [
+{
+"id": "401705127",
+"date": "2025-01-16T00:00Z",
+"name": "New York Knicks at Philadelphia 76ers",
+"shortName": "NY @ PHI",
+"season": {
+"year": 2025,
+"type": 2,
+"slug": "regular-season"
+},
+"status": {
+"clock": 0.0,
+"displayClock": "0.0",
+"period": 5,
+"type": {
+"id": "3",
+"name": "STATUS_FINAL",
+"state": "post",
+"completed": true,
+"description": "Final",
+"detail": "Final/OT",
+"shortDetail": "Final/OT",
+"altDetail": "OT"
+}
+},
+"competitions": [
+{
+"id": "401705127",
+"date": "2025-01-16T00:00Z",
+"type": {
+"id": "1",
+"abbreviation": "STD"
+},
+"neutralSite": false,
+"venue": {
+"id": "1845",
+"fullName": "Xfinity Mobile Arena",
+"address": {
+"city": "Philadelphia",
+"state": "PA"
+},
+"indoor": true
+},
+"notes": [],
+"status": {
+"clock": 0.0,
+"displayClock": "0.0",
+"period": 5,
+"type": {
+"id": "3",
+"name": "STATUS_FINAL",
+"state": "post",
+"completed": true,
+"description": "Final",
+"detail": "Final/OT",
+"shortDetail": "Final/OT",
+"altDetail": "OT"
+}
+},
+"competitors": [
+{
+"id": "20",
+"homeAway": "home",
+"winner": false,
+"score": "119",
+"team": {
+"id": "20",
+"abbreviation": "PHI",
+"displayName": "Philadelphia 76ers"
+},
+"records": [
+{
+"name": "overall",
+"abbreviation": "Game",
+"type": "total",
+"summary": "15-24"
+},
+{
+"name": "Home",
+"type": "home",
+"summary": "6-13"
+},
+{
+"name": "Road",
+"type": "road",
+"summary": "9-11"
+}
+],
+"linescores": [
+{
+"value": 21.0,
+"displayValue": "21",
+"period": 1
+},
+{
+"value": 26.0,
+"displayValue": "26",
+"period": 2
+},
+{
+"value": 38.0,
+"displayValue": "38",
+"period": 3
+},
+{
+"value": 24.0,
+"displayValue": "24",
+"period": 4
+},
+{
+"value": 10.0,
+"displayValue": "10",
+"period": 5
+}
+]
+},
+{
+"id": "18",
+"homeAway": "away",
+"winner": true,
+"score": "125",
+"team": {
+"id": "18",
+"abbreviation": "NY",
+"displayName": "New York Knicks"
+},
+"records": [
+{
+"name": "overall",
+"abbreviation": "Game",
+"type": "total",
+"summary": "27-15"
+},
+{
+"name": "Home",
+"type": "home",
+"summary": "13-7"
+},
+{
+"name": "Road",
+"type": "road",
+"summary": "14-8"
+}
+],
+"linescores": [
+{
+"value": 30.0,
+"displayValue": "30",
+"period": 1
+},
+{
+"value": 30.0,
+"displayValue": "30",
+"period": 2
+},
+{
+"value": 25.0,
+"displayValue": "25",
+"period": 3
+},
+{
+"value": 24.0,
+"displayValue": "24",
+"period": 4
+},
+{
+"value": 16.0,
+"displayValue": "16",
+"period": 5
+}
+]
+}
+]
+}
+]
+},
+{
+"id": "401705128",
+"date": "2025-01-16T00:30Z",
+"name": "Boston Celtics at Toronto Raptors",
+"shortName": "BOS @ TOR",
+"season": {
+"year": 2025,
+"type": 2,
+"slug": "regular-season"
+},
+"status": {
+"clock": 0.0,
+"displayClock": "0.0",
+"period": 4,
+"type": {
+"id": "3",
+"name": "STATUS_FINAL",
+"state": "post",
+"completed": true,
+"description": "Final",
+"detail": "Final",
+"shortDetail": "Final"
+}
+},
+"competitions": [
+{
+"id": "401705128",
+"date": "2025-01-16T00:30Z",
+"type": {
+"id": "1",
+"abbreviation": "STD"
+},
+"neutralSite": false,
+"venue": {
+"id": "1838",
+"fullName": "Scotiabank Arena",
+"address": {
+"city": "Toronto",
+"state": "ON"
+},
+"indoor": true
+},
+"notes": [],
+"status": {
+"clock": 0.0,
+"displayClock": "0.0",
+"period": 4,
+"type": {
+"id": "3",
+"name": "STATUS_FINAL",
+"state": "post",
+"completed": true,
+"description": "Final",
+"detail": "Final",
+"shortDetail": "Final"
+}
+},
+"competitors": [
+{
+"id": "28",
+"homeAway": "home",
+"winner": true,
+"score": "110",
+"team": {
+"id": "28",
+"abbreviation": "TOR",
+"displayName": "Toronto Raptors"
+},
+"records": [
+{
+"name": "overall",
+"abbreviation": "Game",
+"type": "total",
+"summary": "10-31"
+},
+{
+"name": "Home",
+"type": "home",
+"summary": "9-13"
+},
+{
+"name": "Road",
+"type": "road",
+"summary": "1-18"
+}
+],
+"linescores": [
+{
+"value": 25.0,
+"displayValue": "25",
+"period": 1
+},
+{
+"value": 30.0,
+"displayValue": "30",
+"period": 2
+},
+{
+"value": 33.0,
+"displayValue": "33",
+"period": 3
+},
+{
+"value": 22.0,
+"displayValue": "22",
+"period": 4
+}
+]
+},
+{
+"id": "2",
+"homeAway": "away",
+"winner": false,
+"score": "97",
+"team": {
+"id": "2",
+"abbreviation": "BOS",
+"displayName": "Boston Celtics"
+},
+"records": [
+{
+"name": "overall",
+"abbreviation": "Game",
+"type": "total",
+"summary": "28-12"
+},
+{
+"name": "Home",
+"type": "home",
+"summary": "14-7"
+},
+{
+"name": "Road",
+"type": "road",
+"summary": "14-5"
+}
+],
+"linescores": [
+{
+"value": 29.0,
+"displayValue": "29",
+"period": 1
+},
+{
+"value": 24.0,
+"displayValue": "24",
+"period": 2
+},
+{
+"value": 29.0,
+"displayValue": "29",
+"period": 3
+},
+{
+"value": 15.0,
+"displayValue": "15",
+"period": 4
+}
+]
+}
+]
+}
+]
+},
+{
+"id": "401705129",
+"date": "2025-01-16T01:00Z",
+"name": "Atlanta Hawks at Chicago Bulls",
+"shortName": "ATL @ CHI",
+"season": {
+"year": 2025,
+"type": 2,
+"slug": "regular-season"
+},
+"status": {
+"clock": 0.0,
+"displayClock": "0.0",
+"period": 4,
+"type": {
+"id": "3",
+"name": "STATUS_FINAL",
+"state": "post",
+"completed": true,
+"description": "Final",
+"detail": "Final",
+"shortDetail": "Final"
+}
+},
+"competitions": [
+{
+"id": "401705129",
+"date": "2025-01-16T01:00Z",
+"type": {
+"id": "1",
+"abbreviation": "STD"
+},
+"neutralSite": false,
+"venue": {
+"id": "1847",
+"fullName": "United Center",
+"address": {
+"city": "Chicago",
+"state": "IL"
+},
+"indoor": true
+},
+"notes": [],
+"status": {
+"clock": 0.0,
+"displayClock": "0.0",
+"period": 4,
+"type": {
+"id": "3",
+"name": "STATUS_FINAL",
+"state": "post",
+"completed": true,
+"description": "Final",
+"detail": "Final",
+"shortDetail": "Final"
+}
+},
+"competitors": [
+{
+"id": "4",
+"homeAway": "home",
+"winner": false,
+"score": "94",
+"team": {
+"id": "4",
+"abbreviation": "CHI",
+"displayName": "Chicago Bulls"
+},
+"records": [
+{
+"name": "overall",
+"abbreviation": "Game",
+"type": "total",
+"summary": "18-23"
+},
+{
+"name": "Home",
+"type": "home",
+"summary": "8-14"
+},
+{
+"name": "Road",
+"type": "road",
+"summary": "10-9"
+}
+],
+"linescores": [
+{
+"value": 25.0,
+"displayValue": "25",
+"period": 1
+},
+{
+"value": 22.0,
+"displayValue": "22",
+"period": 2
+},
+{
+"value": 31.0,
+"displayValue": "31",
+"period": 3
+},
+{
+"value": 16.0,
+"displayValue": "16",
+"period": 4
+}
+]
+},
+{
+"id": "1",
+"homeAway": "away",
+"winner": true,
+"score": "110",
+"team": {
+"id": "1",
+"abbreviation": "ATL",
+"displayName": "Atlanta Hawks"
+},
+"records": [
+{
+"name": "overall",
+"abbreviation": "Game",
+"type": "total",
+"summary": "21-19"
+},
+{
+"name": "Home",
+"type": "home",
+"summary": "11-7"
+},
+{
+"name": "Road",
+"type": "road",
+"summary": "10-12"
+}
+],
+"linescores": [
+{
+"value": 27.0,
+"displayValue": "27",
+"period": 1
+},
+{
+"value": 34.0,
+"displayValue": "34",
+"period": 2
+},
+{
+"value": 25.0,
+"displayValue": "25",
+"period": 3
+},
+{
+"value": 24.0,
+"displayValue": "24",
+"period": 4
+}
+]
+}
+]
+}
+]
+},
+{
+"id": "401705130",
+"date": "2025-01-16T01:00Z",
+"name": "Orlando Magic at Milwaukee Bucks",
+"shortName": "ORL @ MIL",
+"season": {
+"year": 2025,
+"type": 2,
+"slug": "regular-season"
+},
+"status": {
+"clock": 0.0,
+"displayClock": "0.0",
+"period": 4,
+"type": {
+"id": "3",
+"name": "STATUS_FINAL",
+"state": "post",
+"completed": true,
+"description": "Final",
+"detail": "Final",
+"shortDetail": "Final"
+}
+},
+"competitions": [
+{
+"id": "401705130",
+"date": "2025-01-16T01:00Z",
+"type": {
+"id": "1",
+"abbreviation": "STD"
+},
+"neutralSite": false,
+"venue": {
+"id": "5777",
+"fullName": "Fiserv Forum",
+"address": {
+"city": "Milwaukee",
+"state": "WI"
+},
+"indoor": true
+},
+"notes": [],
+"status": {
+"clock": 0.0,
+"displayClock": "0.0",
+"period": 4,
+"type": {
+"id": "3",
+"name": "STATUS_FINAL",
+"state": "post",
+"completed": true,
+"description": "Final",
+"detail": "Final",
+"shortDetail": "Final"
+}
+},
+"competitors": [
+{
+"id": "15",
+"homeAway": "home",
+"winner": true,
+"score": "122",
+"team": {
+"id": "15",
+"abbreviation": "MIL",
+"displayName": "Milwaukee Bucks"
+},
+"records": [
+{
+"name": "overall",
+"abbreviation": "Game",
+"type": "total",
+"summary": "22-17"
+},
+{
+"name": "Home",
+"type": "home",
+"summary": "14-7"
+},
+{
+"name": "Road",
+"type": "road",
+"summary": "8-10"
+}
+],
+"linescores": [
+{
+"value": 34.0,
+"displayValue": "34",
+"period": 1
+},
+{
+"value": 28.0,
+"displayValue": "28",
+"period": 2
+},
+{
+"value": 30.0,
+"displayValue": "30",
+"period": 3
+},
+{
+"value": 30.0,
+"displayValue": "30",
+"period": 4
+}
+]
+},
+{
+"id": "19",
+"homeAway": "away",
+"winner": false,
+"score": "93",
+"team": {
+"id": "19",
+"abbreviation": "ORL",
+"displayName": "Orlando Magic"
+},
+"records": [
+{
+"name": "overall",
+"abbreviation": "Game",
+"type": "total",
+"summary": "23-19"
+},
+{
+"name": "Home",
+"type": "home",
+"summary": "14-7"
+},
+{
+"name": "Road",
+"type": "road",
+"summary": "9-12"
+}
+],
+"linescores": [
+{
+"value": 16.0,
+"displayValue": "16",
+"period": 1
+},
+{
+"value": 25.0,
+"displayValue": "25",
+"period": 2
+},
+{
+"value": 27.0,
+"displayValue": "27",
+"period": 3
+},
+{
+"value": 25.0,
+"displayValue": "25",
+"period": 4
+}
+]
+}
+]
+}
+]
+},
+{
+"id": "401705132",
+"date": "2025-01-16T01:00Z",
+"name": "Dallas Mavericks at New Orleans Pelicans",
+"shortName": "DAL @ NO",
+"season": {
+"year": 2025,
+"type": 2,
+"slug": "regular-season"
+},
+"status": {
+"clock": 0.0,
+"displayClock": "0.0",
+"period": 4,
+"type": {
+"id": "3",
+"name": "STATUS_FINAL",
+"state": "post",
+"completed": true,
+"description": "Final",
+"detail": "Final",
+"shortDetail": "Final"
+}
+},
+"competitions": [
+{
+"id": "401705132",
+"date": "2025-01-16T01:00Z",
+"type": {
+"id": "1",
+"abbreviation": "STD"
+},
+"neutralSite": false,
+"venue": {
+"id": "985",
+"fullName": "Smoothie King Center",
+"address": {
+"city": "New Orleans",
+"state": "LA"
+},
+"indoor": true
+},
+"notes": [],
+"status": {
+"clock": 0.0,
+"displayClock": "0.0",
+"period": 4,
+"type": {
+"id": "3",
+"name": "STATUS_FINAL",
+"state": "post",
+"completed": true,
+"description": "Final",
+"detail": "Final",
+"shortDetail": "Final"
+}
+},
+"competitors": [
+{
+"id": "3",
+"homeAway": "home",
+"winner": true,
+"score": "119",
+"team": {
+"id": "3",
+"abbreviation": "NO",
+"displayName": "New Orleans Pelicans"
+},
+"records": [
+{
+"name": "overall",
+"abbreviation": "Game",
+"type": "total",
+"summary": "10-32"
+},
+{
+"name": "Home",
+"type": "home",
+"summary": "6-16"
+},
+{
+"name": "Road",
+"type": "road",
+"summary": "4-16"
+}
+],
+"linescores": [
+{
+"value": 33.0,
+"displayValue": "33",
+"period": 1
+},
+{
+"value": 30.0,
+"displayValue": "30",
+"period": 2
+},
+{
+"value": 24.0,
+"displayValue": "24",
+"period": 3
+},
+{
+"value": 32.0,
+"displayValue": "32",
+"period": 4
+}
+]
+},
+{
+"id": "6",
+"homeAway": "away",
+"winner": false,
+"score": "116",
+"team": {
+"id": "6",
+"abbreviation": "DAL",
+"displayName": "Dallas Mavericks"
+},
+"records": [
+{
+"name": "overall",
+"abbreviation": "Game",
+"type": "total",
+"summary": "22-19"
+},
+{
+"name": "Home",
+"type": "home",
+"summary": "12-8"
+},
+{
+"name": "Road",
+"type": "road",
+"summary": "10-11"
+}
+],
+"linescores": [
+{
+"value": 27.0,
+"displayValue": "27",
+"period": 1
+},
+{
+"value": 34.0,
+"displayValue": "34",
+"period": 2
+},
+{
+"value": 30.0,
+"displayValue": "30",
+"period": 3
+},
+{
+"value": 25.0,
+"displayValue": "25",
+"period": 4
+}
+]
+}
+]
+}
+]
+},
+{
+"id": "401705133",
+"date": "2025-01-16T01:00Z",
+"name": "Memphis Grizzlies at San Antonio Spurs",
+"shortName": "MEM @ SA",
+"season": {
+"year": 2025,
+"type": 2,
+"slug": "regular-season"
+},
+"status": {
+"clock": 0.0,
+"displayClock": "0.0",
+"period": 4,
+"type": {
+"id": "3",
+"name": "STATUS_FINAL",
+"state": "post",
+"completed": true,
+"description": "Final",
+"detail": "Final",
+"shortDetail": "Final"
+}
+},
+"competitions": [
+{
+"id": "401705133",
+"date": "2025-01-16T01:00Z",
+"type": {
+"id": "1",
+"abbreviation": "STD"
+},
+"neutralSite": false,
+"venue": {
+"id": "780",
+"fullName": "Frost Bank Center",
+"address": {
+"city": "San Antonio",
+"state": "TX"
+},
+"indoor": true
+},
+"notes": [],
+"status": {
+"clock": 0.0,
+"displayClock": "0.0",
+"period": 4,
+"type": {
+"id": "3",
+"name": "STATUS_FINAL",
+"state": "post",
+"completed": true,
+"description": "Final",
+"detail": "Final",
+"shortDetail": "Final"
+}
+},
+"competitors": [
+{
+"id": "24",
+"homeAway": "home",
+"winner": false,
+"score": "115",
+"team": {
+"id": "24",
+"abbreviation": "SA",
+"displayName": "San Antonio Spurs"
+},
+"records": [
+{
+"name": "overall",
+"abbreviation": "Game",
+"type": "total",
+"summary": "19-20"
+},
+{
+"name": "Home",
+"type": "home",
+"summary": "12-9"
+},
+{
+"name": "Road",
+"type": "road",
+"summary": "7-11"
+}
+],
+"linescores": [
+{
+"value": 30.0,
+"displayValue": "30",
+"period": 1
+},
+{
+"value": 33.0,
+"displayValue": "33",
+"period": 2
+},
+{
+"value": 25.0,
+"displayValue": "25",
+"period": 3
+},
+{
+"value": 27.0,
+"displayValue": "27",
+"period": 4
+}
+]
+},
+{
+"id": "29",
+"homeAway": "away",
+"winner": true,
+"score": "129",
+"team": {
+"id": "29",
+"abbreviation": "MEM",
+"displayName": "Memphis Grizzlies"
+},
+"records": [
+{
+"name": "overall",
+"abbreviation": "Game",
+"type": "total",
+"summary": "26-15"
+},
+{
+"name": "Home",
+"type": "home",
+"summary": "15-5"
+},
+{
+"name": "Road",
+"type": "road",
+"summary": "11-10"
+}
+],
+"linescores": [
+{
+"value": 28.0,
+"displayValue": "28",
+"period": 1
+},
+{
+"value": 23.0,
+"displayValue": "23",
+"period": 2
+},
+{
+"value": 43.0,
+"displayValue": "43",
+"period": 3
+},
+{
+"value": 35.0,
+"displayValue": "35",
+"period": 4
+}
+]
+}
+]
+}
+]
+},
+{
+"id": "401705134",
+"date": "2025-01-16T02:00Z",
+"name": "Houston Rockets at Denver Nuggets",
+"shortName": "HOU @ DEN",
+"season": {
+"year": 2025,
+"type": 2,
+"slug": "regular-season"
+},
+"status": {
+"clock": 0.0,
+"displayClock": "0.0",
+"period": 4,
+"type": {
+"id": "3",
+"name": "STATUS_FINAL",
+"state": "post",
+"completed": true,
+"description": "Final",
+"detail": "Final",
+"shortDetail": "Final"
+}
+},
+"competitions": [
+{
+"id": "401705134",
+"date": "2025-01-16T02:00Z",
+"type": {
+"id": "1",
+"abbreviation": "STD"
+},
+"neutralSite": false,
+"venue": {
+"id": "892",
+"fullName": "Ball Arena",
+"address": {
+"city": "Denver",
+"state": "CO"
+},
+"indoor": true
+},
+"notes": [],
+"status": {
+"clock": 0.0,
+"displayClock": "0.0",
+"period": 4,
+"type": {
+"id": "3",
+"name": "STATUS_FINAL",
+"state": "post",
+"completed": true,
+"description": "Final",
+"detail": "Final",
+"shortDetail": "Final"
+}
+},
+"competitors": [
+{
+"id": "7",
+"homeAway": "home",
+"winner": false,
+"score": "108",
+"team": {
+"id": "7",
+"abbreviation": "DEN",
+"displayName": "Denver Nuggets"
+},
+"records": [
+{
+"name": "overall",
+"abbreviation": "Game",
+"type": "total",
+"summary": "24-16"
+},
+{
+"name": "Home",
+"type": "home",
+"summary": "12-8"
+},
+{
+"name": "Road",
+"type": "road",
+"summary": "12-8"
+}
+],
+"linescores": [
+{
+"value": 23.0,
+"displayValue": "23",
+"period": 1
+},
+{
+"value": 25.0,
+"displayValue": "25",
+"period": 2
+},
+{
+"value": 33.0,
+"displayValue": "33",
+"period": 3
+},
+{
+"value": 27.0,
+"displayValue": "27",
+"period": 4
+}
+]
+},
+{
+"id": "10",
+"homeAway": "away",
+"winner": true,
+"score": "128",
+"team": {
+"id": "10",
+"abbreviation": "HOU",
+"displayName": "Houston Rockets"
+},
+"records": [
+{
+"name": "overall",
+"abbreviation": "Game",
+"type": "total",
+"summary": "27-12"
+},
+{
+"name": "Home",
+"type": "home",
+"summary": "14-6"
+},
+{
+"name": "Road",
+"type": "road",
+"summary": "13-6"
+}
+],
+"linescores": [
+{
+"value": 28.0,
+"displayValue": "28",
+"period": 1
+},
+{
+"value": 41.0,
+"displayValue": "41",
+"period": 2
+},
+{
+"value": 33.0,
+"displayValue": "33",
+"period": 3
+},
+{
+"value": 26.0,
+"displayValue": "26",
+"period": 4
+}
+]
+}
+]
+}
+]
+},
+{
+"id": "401705135",
+"date": "2025-01-16T02:00Z",
+"name": "Charlotte Hornets at Utah Jazz",
+"shortName": "CHA @ UTAH",
+"season": {
+"year": 2025,
+"type": 2,
+"slug": "regular-season"
+},
+"status": {
+"clock": 0.0,
+"displayClock": "0.0",
+"period": 4,
+"type": {
+"id": "3",
+"name": "STATUS_FINAL",
+"state": "post",
+"completed": true,
+"description": "Final",
+"detail": "Final",
+"shortDetail": "Final"
+}
+},
+"competitions": [
+{
+"id": "401705135",
+"date": "2025-01-16T02:00Z",
+"type": {
+"id": "1",
+"abbreviation": "STD"
+},
+"neutralSite": false,
+"venue": {
+"id": "3093",
+"fullName": "Delta Center",
+"address": {
+"city": "Salt Lake City",
+"state": "UT"
+},
+"indoor": true
+},
+"notes": [],
+"status": {
+"clock": 0.0,
+"displayClock": "0.0",
+"period": 4,
+"type": {
+"id": "3",
+"name": "STATUS_FINAL",
+"state": "post",
+"completed": true,
+"description": "Final",
+"detail": "Final",
+"shortDetail": "Final"
+}
+},
+"competitors": [
+{
+"id": "26",
+"homeAway": "home",
+"winner": false,
+"score": "112",
+"team": {
+"id": "26",
+"abbreviation": "UTAH",
+"displayName": "Utah Jazz"
+},
+"records": [
+{
+"name": "overall",
+"abbreviation": "Game",
+"type": "total",
+"summary": "10-29"
+},
+{
+"name": "Home",
+"type": "home",
+"summary": "3-15"
+},
+{
+"name": "Road",
+"type": "road",
+"summary": "7-14"
+}
+],
+"linescores": [
+{
+"value": 33.0,
+"displayValue": "33",
+"period": 1
+},
+{
+"value": 29.0,
+"displayValue": "29",
+"period": 2
+},
+{
+"value": 25.0,
+"displayValue": "25",
+"period": 3
+},
+{
+"value": 25.0,
+"displayValue": "25",
+"period": 4
+}
+]
+},
+{
+"id": "30",
+"homeAway": "away",
+"winner": true,
+"score": "117",
+"team": {
+"id": "30",
+"abbreviation": "CHA",
+"displayName": "Charlotte Hornets"
+},
+"records": [
+{
+"name": "overall",
+"abbreviation": "Game",
+"type": "total",
+"summary": "9-28"
+},
+{
+"name": "Home",
+"type": "home",
+"summary": "6-13"
+},
+{
+"name": "Road",
+"type": "road",
+"summary": "3-15"
+}
+],
+"linescores": [
+{
+"value": 26.0,
+"displayValue": "26",
+"period": 1
+},
+{
+"value": 29.0,
+"displayValue": "29",
+"period": 2
+},
+{
+"value": 25.0,
+"displayValue": "25",
+"period": 3
+},
+{
+"value": 37.0,
+"displayValue": "37",
+"period": 4
+}
+]
+}
+]
+}
+]
+},
+{
+"id": "401705131",
+"date": "2025-01-16T02:30Z",
+"name": "Golden State Warriors at Minnesota Timberwolves",
+"shortName": "GS @ MIN",
+"season": {
+"year": 2025,
+"type": 2,
+"slug": "regular-season"
+},
+"status": {
+"clock": 0.0,
+"displayClock": "0.0",
+"period": 4,
+"type": {
+"id": "3",
+"name": "STATUS_FINAL",
+"state": "post",
+"completed": true,
+"description": "Final",
+"detail": "Final",
+"shortDetail": "Final"
+}
+},
+"competitions": [
+{
+"id": "401705131",
+"date": "2025-01-16T02:30Z",
+"type": {
+"id": "1",
+"abbreviation": "STD"
+},
+"neutralSite": false,
+"venue": {
+"id": "2029",
+"fullName": "Target Center",
+"address": {
+"city": "Minneapolis",
+"state": "MN"
+},
+"indoor": true
+},
+"notes": [],
+"status": {
+"clock": 0.0,
+"displayClock": "0.0",
+"period": 4,
+"type": {
+"id": "3",
+"name": "STATUS_FINAL",
+"state": "post",
+"completed": true,
+"description": "Final",
+"detail": "Final",
+"shortDetail": "Final"
+}
+},
+"competitors": [
+{
+"id": "16",
+"homeAway": "home",
+"winner": false,
+"score": "115",
+"team": {
+"id": "16",
+"abbreviation": "MIN",
+"displayName": "Minnesota Timberwolves"
+},
+"records": [
+{
+"name": "overall",
+"abbreviation": "Game",
+"type": "total",
+"summary": "21-19"
+},
+{
+"name": "Home",
+"type": "home",
+"summary": "10-9"
+},
+{
+"name": "Road",
+"type": "road",
+"summary": "11-10"
+}
+],
+"linescores": [
+{
+"value": 12.0,
+"displayValue": "12",
+"period": 1
+},
+{
+"value": 30.0,
+"displayValue": "30",
+"period": 2
+},
+{
+"value": 36.0,
+"displayValue": "36",
+"period": 3
+},
+{
+"value": 37.0,
+"displayValue": "37",
+"period": 4
+}
+]
+},
+{
+"id": "9",
+"homeAway": "away",
+"winner": true,
+"score": "116",
+"team": {
+"id": "9",
+"abbreviation": "GS",
+"displayName": "Golden State Warriors"
+},
+"records": [
+{
+"name": "overall",
+"abbreviation": "Game",
+"type": "total",
+"summary": "20-20"
+},
+{
+"name": "Home",
+"type": "home",
+"summary": "10-10"
+},
+{
+"name": "Road",
+"type": "road",
+"summary": "10-10"
+}
+],
+"linescores": [
+{
+"value": 34.0,
+"displayValue": "34",
+"period": 1
+},
+{
+"value": 21.0,
+"displayValue": "21",
+"period": 2
+},
+{
+"value": 32.0,
+"displayValue": "32",
+"period": 3
+},
+{
+"value": 29.0,
+"displayValue": "29",
+"period": 4
+}
+]
+}
+]
+}
+]
+},
+{
+"id": "401705136",
+"date": "2025-01-16T03:00Z",
+"name": "Miami Heat at Los Angeles Lakers",
+"shortName": "MIA @ LAL",
+"season": {
+"year": 2025,
+"type": 2,
+"slug": "regular-season"
+},
+"status": {
+"clock": 0.0,
+"displayClock": "0.0",
+"period": 4,
+"type": {
+"id": "3",
+"name": "STATUS_FINAL",
+"state": "post",
+"completed": true,
+"description": "Final",
+"detail": "Final",
+"shortDetail": "Final"
+}
+},
+"competitions": [
+{
+"id": "401705136",
+"date": "2025-01-16T03:00Z",
+"type": {
+"id": "1",
+"abbreviation": "STD"
+},
+"neutralSite": false,
+"venue": {
+"id": "1841",
+"fullName": "crypto.com Arena",
+"address": {
+"city": "Los Angeles",
+"state": "CA"
+},
+"indoor": true
+},
+"notes": [],
+"status": {
+"clock": 0.0,
+"displayClock": "0.0",
+"period": 4,
+"type": {
+"id": "3",
+"name": "STATUS_FINAL",
+"state": "post",
+"completed": true,
+"description": "Final",
+"detail": "Final",
+"shortDetail": "Final"
+}
+},
+"competitors": [
+{
+"id": "13",
+"homeAway": "home",
+"winner": true,
+"score": "117",
+"team": {
+"id": "13",
+"abbreviation": "LAL",
+"displayName": "Los Angeles Lakers"
+},
+"records": [
+{
+"name": "overall",
+"abbreviation": "Game",
+"type": "total",
+"summary": "21-17"
+},
+{
+"name": "Home",
+"type": "home",
+"summary": "13-6"
+},
+{
+"name": "Road",
+"type": "road",
+"summary": "8-11"
+}
+],
+"linescores": [
+{
+"value": 34.0,
+"displayValue": "34",
+"period": 1
+},
+{
+"value": 20.0,
+"displayValue": "20",
+"period": 2
+},
+{
+"value": 29.0,
+"displayValue": "29",
+"period": 3
+},
+{
+"value": 34.0,
+"displayValue": "34",
+"period": 4
+}
+]
+},
+{
+"id": "14",
+"homeAway": "away",
+"winner": false,
+"score": "108",
+"team": {
+"id": "14",
+"abbreviation": "MIA",
+"displayName": "Miami Heat"
+},
+"records": [
+{
+"name": "overall",
+"abbreviation": "Game",
+"type": "total",
+"summary": "20-19"
+},
+{
+"name": "Home",
+"type": "home",
+"summary": "10-7"
+},
+{
+"name": "Road",
+"type": "road",
+"summary": "10-12"
+}
+],
+"linescores": [
+{
+"value": 38.0,
+"displayValue": "38",
+"period": 1
+},
+{
+"value": 28.0,
+"displayValue": "28",
+"period": 2
+},
+{
+"value": 19.0,
+"displayValue": "19",
+"period": 3
+},
+{
+"value": 23.0,
+"displayValue": "23",
+"period": 4
+}
+]
+}
+]
+}
+]
+},
+{
+"id": "401705137",
+"date": "2025-01-16T03:30Z",
+"name": "Brooklyn Nets at LA Clippers",
+"shortName": "BKN @ LAC",
+"season": {
+"year": 2025,
+"type": 2,
+"slug": "regular-season"
+},
+"status": {
+"clock": 0.0,
+"displayClock": "0.0",
+"period": 4,
+"type": {
+"id": "3",
+"name": "STATUS_FINAL",
+"state": "post",
+"completed": true,
+"description": "Final",
+"detail": "Final",
+"shortDetail": "Final"
+}
+},
+"competitions": [
+{
+"id": "401705137",
+"date": "2025-01-16T03:30Z",
+"type": {
+"id": "1",
+"abbreviation": "STD"
+},
+"neutralSite": false,
+"venue": {
+"id": "10642",
+"fullName": "Intuit Dome",
+"address": {
+"city": "Inglewood",
+"state": "CA"
+},
+"indoor": true
+},
+"notes": [],
+"status": {
+"clock": 0.0,
+"displayClock": "0.0",
+"period": 4,
+"type": {
+"id": "3",
+"name": "STATUS_FINAL",
+"state": "post",
+"completed": true,
+"description": "Final",
+"detail": "Final",
+"shortDetail": "Final"
+}
+},
+"competitors": [
+{
+"id": "12",
+"homeAway": "home",
+"winner": true,
+"score": "126",
+"team": {
+"id": "12",
+"abbreviation": "LAC",
+"displayName": "LA Clippers"
+},
+"records": [
+{
+"name": "overall",
+"abbreviation": "Game",
+"type": "total",
+"summary": "22-17"
+},
+{
+"name": "Home",
+"type": "home",
+"summary": "14-6"
+},
+{
+"name": "Road",
+"type": "road",
+"summary": "8-11"
+}
+],
+"linescores": [
+{
+"value": 21.0,
+"displayValue": "21",
+"period": 1
+},
+{
+"value": 37.0,
+"displayValue": "37",
+"period": 2
+},
+{
+"value": 44.0,
+"displayValue": "44",
+"period": 3
+},
+{
+"value": 24.0,
+"displayValue": "24",
+"period": 4
+}
+]
+},
+{
+"id": "17",
+"homeAway": "away",
+"winner": false,
+"score": "67",
+"team": {
+"id": "17",
+"abbreviation": "BKN",
+"displayName": "Brooklyn Nets"
+},
+"records": [
+{
+"name": "overall",
+"abbreviation": "Game",
+"type": "total",
+"summary": "14-27"
+},
+{
+"name": "Home",
+"type": "home",
+"summary": "5-12"
+},
+{
+"name": "Road",
+"type": "road",
+"summary": "9-15"
+}
+],
+"linescores": [
+{
+"value": 21.0,
+"displayValue": "21",
+"period": 1
+},
+{
+"value": 14.0,
+"displayValue": "14",
+"period": 2
+},
+{
+"value": 16.0,
+"displayValue": "16",
+"period": 3
+},
+{
+"value": 16.0,
+"displayValue": "16",
+"period": 4
+}
+]
+}
+]
+}
+]
+}
+]
+}

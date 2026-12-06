@@ -1,0 +1,89 @@
+{
+ "holdout_season": "2025-26",
+ "tune_seasons": [
+  "2022-23",
+  "2023-24",
+  "2024-25"
+ ],
+ "games": 1322,
+ "variants": {
+  "base": {
+   "accuracy": 0.6838124054462935,
+   "brier": 0.20625373709993974,
+   "log_loss": 0.6005766495894054,
+   "margin_mae": 11.477279795023135,
+   "total_mae": 15.087077667724397
+  },
+  "base+availability": {
+   "accuracy": 0.6860816944024206,
+   "brier": 0.20177266565086635,
+   "log_loss": 0.5886665639907318,
+   "margin_mae": 11.255279905748568,
+   "total_mae": 15.08845569534161
+  },
+  "base+schedule": {
+   "accuracy": 0.6800302571860817,
+   "brier": 0.20625659676133845,
+   "log_loss": 0.6002306710055861,
+   "margin_mae": 11.461655881504514,
+   "total_mae": 15.087077667724397
+  },
+  "full": {
+   "accuracy": 0.6845688350983359,
+   "brier": 0.2019021988934057,
+   "log_loss": 0.5885567463307385,
+   "margin_mae": 11.250395977973687,
+   "total_mae": 15.08845569534161
+  },
+  "always_home": {
+   "accuracy": 0.5552193645990923,
+   "brier": 0.2469576282275991,
+   "log_loss": 0.6870501584887329,
+   "margin_mae": null,
+   "total_mae": null
+  }
+ },
+ "better_record_accuracy": 0.6664145234493192,
+ "comparisons": {
+  "base+availability vs base (log loss)": {
+   "mean_diff": -0.011910085598673546,
+   "lo": -0.01956385424337124,
+   "hi": -0.0044720092464958245
+  },
+  "base+availability vs base (brier)": {
+   "mean_diff": -0.004481071449073407,
+   "lo": -0.007808378430409649,
+   "hi": -0.0011220835850786553
+  },
+  "base+schedule vs base (log loss)": {
+   "mean_diff": -0.0003459785838191793,
+   "lo": -0.0030276978536698737,
+   "hi": 0.0022595217028269633
+  },
+  "base+schedule vs base (brier)": {
+   "mean_diff": 2.859661398707882e-06,
+   "lo": -0.001170159603514196,
+   "hi": 0.00117663619903096
+  },
+  "full vs base (log loss)": {
+   "mean_diff": -0.012019903258666781,
+   "lo": -0.019985020619187287,
+   "hi": -0.0038925560569598792
+  },
+  "full vs base (brier)": {
+   "mean_diff": -0.004351538206534081,
+   "lo": -0.007896718531938424,
+   "hi": -0.000726726022717421
+  }
+ },
+ "coefficients": {
+  "k_box": 0.3630901856900494,
+  "k_onoff": 0.1596712069698296,
+  "sched_margin": {
+   "b2b": -1.732
+  },
+  "sched_total": {},
+  "sigma": 13.0
+ },
+ "caveat": "Availability in the backtest is known from box scores (who actually played); live forecasts only have the injury report."
+}

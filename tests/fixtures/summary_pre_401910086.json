@@ -1,0 +1,441 @@
+{
+"header": {
+"id": "401910086",
+"season": {
+"year": 2027,
+"current": true,
+"type": 2
+},
+"competitions": [
+{
+"date": "2026-12-04T00:30Z",
+"neutralSite": false,
+"status": {
+"type": {
+"id": "1",
+"name": "STATUS_SCHEDULED",
+"state": "pre",
+"completed": false,
+"description": "Scheduled",
+"detail": "Thu, December 3rd at 7:30 PM EST",
+"shortDetail": "12/3 - 7:30 PM EST"
+}
+},
+"competitors": [
+{
+"id": "14",
+"homeAway": "home",
+"score": null,
+"winner": null,
+"linescores": null,
+"record": [
+{
+"type": "total",
+"summary": "13-7",
+"displayValue": "13-7"
+},
+{
+"type": "home",
+"summary": "7-3",
+"displayValue": "7-3"
+},
+{
+"type": "vsconf",
+"summary": "8-3",
+"displayValue": "8-3"
+}
+]
+},
+{
+"id": "27",
+"homeAway": "away",
+"score": null,
+"winner": null,
+"linescores": null,
+"record": [
+{
+"type": "total",
+"summary": "7-14",
+"displayValue": "7-14"
+},
+{
+"type": "road",
+"summary": "4-7",
+"displayValue": "4-7"
+},
+{
+"type": "vsconf",
+"summary": "7-11",
+"displayValue": "7-11"
+}
+]
+}
+]
+}
+]
+},
+"boxscore": {
+"teams": [
+{
+"team": {
+"id": "27"
+},
+"statistics": [
+{
+"name": "streak",
+"displayValue": "L3",
+"abbreviation": "STRK",
+"label": "Streak"
+},
+{
+"name": "avgPointsAgainst",
+"displayValue": "116.1",
+"abbreviation": "OPP PPG",
+"label": "Points Against"
+},
+{
+"name": "Last Ten Games",
+"displayValue": "3-7",
+"abbreviation": "L10",
+"label": "Last Ten Games"
+},
+{
+"name": "avgPoints",
+"displayValue": "109.3",
+"abbreviation": "PTS",
+"label": "Points Per Game"
+},
+{
+"name": "fieldGoalPct",
+"displayValue": "46",
+"abbreviation": "FG%",
+"label": "Field Goal %"
+},
+{
+"name": "threePointFieldGoalPct",
+"displayValue": "34",
+"abbreviation": "3P%",
+"label": "Three Point %"
+},
+{
+"name": "avgRebounds",
+"displayValue": "42.3",
+"abbreviation": "REB",
+"label": "Rebounds Per Game"
+},
+{
+"name": "avgAssists",
+"displayValue": "24.1",
+"abbreviation": "AST",
+"label": "Assists Per Game"
+},
+{
+"name": "avgBlocks",
+"displayValue": "5.3",
+"abbreviation": "BLK",
+"label": "Blocks Per Game"
+},
+{
+"name": "avgSteals",
+"displayValue": "7.2",
+"abbreviation": "STL",
+"label": "Steals Per Game"
+},
+{
+"name": "avgTeamTurnovers",
+"displayValue": "1.0",
+"abbreviation": "TTO",
+"label": "Team Turnovers Per Game"
+},
+{
+"name": "avgTotalTurnovers",
+"displayValue": "14.2",
+"abbreviation": "ToTO",
+"label": "Total Turnovers Per Game"
+}
+]
+},
+{
+"team": {
+"id": "14"
+},
+"statistics": [
+{
+"name": "streak",
+"displayValue": "W3",
+"abbreviation": "STRK",
+"label": "Streak"
+},
+{
+"name": "avgPointsAgainst",
+"displayValue": "117.3",
+"abbreviation": "OPP PPG",
+"label": "Points Against"
+},
+{
+"name": "Last Ten Games",
+"displayValue": "9-1",
+"abbreviation": "L10",
+"label": "Last Ten Games"
+},
+{
+"name": "avgPoints",
+"displayValue": "118.6",
+"abbreviation": "PTS",
+"label": "Points Per Game"
+},
+{
+"name": "fieldGoalPct",
+"displayValue": "47",
+"abbreviation": "FG%",
+"label": "Field Goal %"
+},
+{
+"name": "threePointFieldGoalPct",
+"displayValue": "35",
+"abbreviation": "3P%",
+"label": "Three Point %"
+},
+{
+"name": "avgRebounds",
+"displayValue": "42.6",
+"abbreviation": "REB",
+"label": "Rebounds Per Game"
+},
+{
+"name": "avgAssists",
+"displayValue": "28.9",
+"abbreviation": "AST",
+"label": "Assists Per Game"
+},
+{
+"name": "avgBlocks",
+"displayValue": "5.2",
+"abbreviation": "BLK",
+"label": "Blocks Per Game"
+},
+{
+"name": "avgSteals",
+"displayValue": "8.0",
+"abbreviation": "STL",
+"label": "Steals Per Game"
+},
+{
+"name": "avgTeamTurnovers",
+"displayValue": "0.6",
+"abbreviation": "TTO",
+"label": "Team Turnovers Per Game"
+},
+{
+"name": "avgTotalTurnovers",
+"displayValue": "14.6",
+"abbreviation": "ToTO",
+"label": "Total Turnovers Per Game"
+}
+]
+}
+],
+"players": []
+},
+"injuries": [
+{
+"team": {
+"id": "14"
+},
+"injuries": []
+},
+{
+"team": {
+"id": "27"
+},
+"injuries": [
+{
+"status": "Out",
+"date": "2026-12-02T20:48Z",
+"athlete": {
+"id": "4997537",
+"displayName": "Tristan Vukcevic",
+"shortName": "T. Vukcevic",
+"position": {
+"abbreviation": "F"
+},
+"jersey": "00"
+},
+"type": {
+"id": "4",
+"name": "INJURY_STATUS_OUT",
+"description": "out",
+"abbreviation": "O"
+},
+"details": {
+"fantasyStatus": {
+"description": "OUT",
+"abbreviation": "OUT",
+"displayDescription": "Out"
+},
+"type": "Hip",
+"location": "Torso",
+"detail": "Pinched Nerve",
+"side": "Left",
+"returnDate": "2026-12-14"
+}
+},
+{
+"status": "Suspension",
+"date": "2026-11-29T22:24Z",
+"athlete": {
+"id": "5105841",
+"displayName": "Felix Okpara",
+"shortName": "F. Okpara",
+"position": {
+"abbreviation": "F"
+},
+"jersey": "34"
+},
+"type": {
+"id": "17",
+"name": "INJURY_STATUS_SUSPENSION",
+"description": "Suspension",
+"abbreviation": "SUSP"
+},
+"details": {
+"fantasyStatus": {
+"description": "OUT",
+"abbreviation": "OUT",
+"displayDescription": "Out"
+},
+"type": "Suspension",
+"location": "Other",
+"returnDate": "2026-12-12"
+}
+},
+{
+"status": "Out",
+"date": "2026-10-28T18:38Z",
+"athlete": {
+"id": "4432907",
+"displayName": "Justin Champagnie",
+"shortName": "J. Champagnie",
+"position": {
+"abbreviation": "F"
+},
+"jersey": "9"
+},
+"type": {
+"id": "4",
+"name": "INJURY_STATUS_OUT",
+"description": "out",
+"abbreviation": "O"
+},
+"details": {
+"fantasyStatus": {
+"description": "OUT",
+"abbreviation": "OUT",
+"displayDescription": "Out"
+},
+"type": "Foot",
+"location": "Leg",
+"detail": "Not Specified",
+"side": "Right",
+"returnDate": "2027-02-25"
+}
+},
+{
+"status": "Out",
+"date": "2026-07-30T20:11Z",
+"athlete": {
+"id": "4606840",
+"displayName": "Jamir Watkins",
+"shortName": "J. Watkins",
+"position": {
+"abbreviation": "G"
+},
+"jersey": "5"
+},
+"type": {
+"id": "4",
+"name": "INJURY_STATUS_OUT",
+"description": "out",
+"abbreviation": "O"
+},
+"details": {
+"fantasyStatus": {
+"description": "OUT",
+"abbreviation": "OUT",
+"displayDescription": "Out"
+},
+"type": "Knee",
+"location": "Leg",
+"detail": "Surgery",
+"side": "Left",
+"returnDate": "2027-04-02"
+}
+}
+]
+}
+],
+"predictor": {
+"header": "Matchup Predictor",
+"homeTeam": {
+"id": "14",
+"gameProjection": "76",
+"teamChanceLoss": "24"
+},
+"awayTeam": {
+"id": "27",
+"gameProjection": "24",
+"teamChanceLoss": "76"
+}
+},
+"pickcenter": [
+{
+"provider": {
+"id": "100",
+"name": "DraftKings",
+"priority": 1,
+"logos": [
+{
+"href": "https://a.espncdn.com/i/betting/Draftkings_Light.svg",
+"rel": [
+"light"
+]
+},
+{
+"href": "https://a.espncdn.com/i/betting/Draftkings_Dark.svg",
+"rel": [
+"dark"
+]
+}
+]
+},
+"details": "MIA -10.5",
+"overUnder": 231.5,
+"spread": -10.5,
+"homeTeamOdds": {
+"favorite": true,
+"underdog": false,
+"moneyLine": -467,
+"spreadOdds": -110.0,
+"team": {
+"$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/14?lang=en&region=us"
+},
+"teamId": "14",
+"favoriteAtOpen": true
+},
+"awayTeamOdds": {
+"favorite": false,
+"underdog": true,
+"moneyLine": 360,
+"spreadOdds": -110.0,
+"team": {
+"$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/27?lang=en&region=us"
+},
+"teamId": "27",
+"favoriteAtOpen": false
+}
+}
+],
+"gameInfo": {
+"venue": "Kaseya Center"
+}
+}
