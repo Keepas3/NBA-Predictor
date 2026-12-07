@@ -70,8 +70,13 @@ def run(now: dt.datetime | None = None) -> bool:
     previous = store.read_state()
     # every season of box scores, for the player pages (season-by-season averages)
     past = sync.sync_past_standings(s for s in seasons if s < current_season)
+    try:  # the season's game dates for the site's calendar (one scoreboard request, cached for a day)
+        schedule = sync.season_calendar(current_season, today)
+    except Exception as exc:
+        log.warning("season calendar unavailable: %s", exc)
+        schedule = []
     digest = site.export(games, state, forecasts, predictions, params, availability, history, now, box=store.load_box(),
-                         past_standings=past)
+                         past_standings=past, schedule=schedule)
     changed = digest != previous.get("export_hash")
     store.write_state(_next_state(games, predictions, now, digest))
     log.info("export %s (%s) in %.0fs", digest, "changed" if changed else "unchanged", time.time() - started)

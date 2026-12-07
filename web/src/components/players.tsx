@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import { Link } from "react-router";
-import type { LogGame, PastLogFile } from "../api";
+import type { LogGame, PastLogFile, PlayerRow } from "../api";
+import { num, signed } from "../format";
 import { usePlayers } from "../api";
 
 /** Lower case, no accents or punctuation: "Luka Dončić" and "Luka Doncic" match. */
@@ -80,3 +82,60 @@ export function expandLog(file: PastLogFile): LogGame[] {
     return g as unknown as LogGame;
   });
 }
+
+// --- per-game stats tables -----------------------------------------------------------
+
+/** The columns of a per-game stats table (Players, team rosters), each with its explanation. */
+export type StatKey = "name" | "gp" | "min" | "pts" | "reb" | "ast" | "stl" | "blk" | "tov" | "fg_pct" | "tp_pct" | "ft_pct" | "pm" | "impact";
+
+export interface StatCol {
+  key: Exclude<StatKey, "name">;
+  label: string;
+  tip: ReactNode;
+  show: (p: PlayerRow) => string;
+  /** hidden on phones */
+  wide?: boolean;
+}
+
+const per = (k: keyof PlayerRow) => (p: PlayerRow) => (p.gp ? num(p[k] as number | undefined) : "–");
+
+export const COLS: StatCol[] = [
+  { key: "gp", label: "GP", tip: "Games played: games he got on the floor (not ones he sat out).", show: (p) => String(p.gp) },
+  { key: "min", label: "MIN", tip: "Minutes per game.", show: per("min") },
+  { key: "pts", label: "PTS", tip: "Points per game.", show: per("pts") },
+  { key: "reb", label: "REB", tip: "Rebounds per game, offensive plus defensive.", show: per("reb") },
+  { key: "ast", label: "AST", tip: "Assists per game.", show: per("ast") },
+  { key: "stl", label: "STL", tip: "Steals per game.", show: per("stl") },
+  { key: "blk", label: "BLK", tip: "Blocks per game.", show: per("blk") },
+  { key: "tov", label: "TOV", tip: "Turnovers per game.", show: per("tov") },
+  { key: "fg_pct", label: "FG%", tip: "Field-goal percentage: shots made out of shots taken, threes included.", show: (p) => pct1(p.fg_pct) },
+  { key: "tp_pct", label: "3P%", tip: "Three-point percentage.", show: (p) => pct1(p.tp_pct) },
+  { key: "ft_pct", label: "FT%", tip: "Free-throw percentage.", show: (p) => pct1(p.ft_pct) },
+  {
+    key: "pm",
+    label: "+/-",
+    tip: "Plus-minus per game: his team's points minus the opponent's while he was on the floor.",
+    show: (p) => (p.gp ? signed(p.pm) : "–"),
+  },
+  {
+    key: "impact",
+    label: "Impact",
+    tip: (
+      <>
+        The model's value of him: <b>points of margin per game</b> he adds over an average player in his minutes.
+        Roughly what his absence takes off his team's forecast.
+      </>
+    ),
+    show: (p) => (p.impact === null ? "–" : signed(p.impact)),
+  },
+];
+
+/** To rank on a shooting percentage a player needs this many attempts a game, in at least half as many
+ * games as anyone has played (one 1-for-1 night isn't 100% shooting); in the playoffs, at least
+ * PLAYOFF_GAMES games (a first-round exit plays only four or five). */
+export const PLAYOFF_GAMES = 4;
+export const QUALIFY: Partial<Record<StatKey, { per: keyof PlayerRow; min: number; what: string }>> = {
+  fg_pct: { per: "fga", min: 5, what: "5 shots" },
+  tp_pct: { per: "tpa", min: 2, what: "2 three-point attempts" },
+  ft_pct: { per: "fta", min: 2, what: "2 free throws" },
+};

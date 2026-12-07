@@ -1,12 +1,14 @@
+import { useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 import type { Forecast, GameDetail, Lock } from "../api";
 import { NotFound, useGame, usePastGames, useSeasons } from "../api";
 import { finalLabel, gameTypeLabel } from "../components/seasons";
 import { Breakdown, TeamAvailability } from "../components/Breakdown";
-import { Failed, GradeMark, LockBadge, Loading, TeamLogo, TeamMark, useTeams, WinBar } from "../components/bits";
-import { dateTime, longDate, num, pct, signed, spreadLabel, tipTime } from "../format";
+import { ColTip, Failed, GradeMark, LockBadge, Loading, TeamLogo, TeamMark, useTeams, WinBar, WinLoss } from "../components/bits";
+import { dateTime, longDate, num, pct, ptsClass, signed, SPREAD_TIP, spreadLabel, spreadWords, tipTime, TOTAL_TIP, totalWords } from "../format";
 import { mergeLive, useLiveBox, useLiveScoreboard } from "../live";
 import { PlayerLink } from "../components/players";
+import { TeamStats, TopPerformers, WinChanceChart } from "../components/LiveStats";
 
 export function GamePage() {
   const { id = "" } = useParams();
@@ -21,6 +23,7 @@ function PastGame({ id, season }: { id: string; season: number }) {
   const seasons = useSeasons();
   const teams = useTeams();
   const box = useLiveBox(id, true);
+  const [tab, setTab] = useState<Tab>("game");
   const label = seasons.data?.seasons.find((s) => s.season === season)?.label ?? "";
   if (games.isLoading) return <Loading />;
   const g = games.data?.games.find((x) => x.id === id);
@@ -28,19 +31,18 @@ function PastGame({ id, season }: { id: string; season: number }) {
     return <div className="empty">That game isn't in the {label || "season's"} results. <Link to="/games">Today's games</Link></div>;
   }
   if (games.error || !g) return <Failed error={games.error} />;
-  const won = (side: "home" | "away") => (g[`${side}_pts`] ?? 0) > (g[side === "home" ? "away_pts" : "home_pts"] ?? 0);
   const team = (side: "home" | "away") => (
     <div className="hero-team">
       <HeroTeam abbr={g[side]} name={teams[g[side]]?.name ?? g[side]} />
-      <div className={`hero-score ${won(side) ? "" : "hero-score-lost"}`}>{g[`${side}_pts`] ?? ""}</div>
+      <div className={`hero-score ${ptsClass(g[`${side}_pts`], g[side === "home" ? "away_pts" : "home_pts"])}`}>{g[`${side}_pts`] ?? ""}</div>
     </div>
   );
   return (
     <section className="game-page">
       <div className="crumbs small">
-        <Link to={`/day/${g.date}`}>← {longDate(g.date)}</Link>
+        <Link to="/">← Back to games</Link>
       </div>
-      <header className="game-hero card">
+      <header className="game-hero">
         {team("away")}
         <div className="hero-mid">
           <div className="muted">{finalLabel(g.ot)} · {longDate(g.date)}</div>
@@ -49,18 +51,45 @@ function PastGame({ id, season }: { id: string; season: number }) {
         </div>
         {team("home")}
       </header>
-      {box.data ? (
+      <Tabs tabs={[{ key: "game", label: "Game" }, { key: "box", label: "Box score" }]} value={tab} onChange={setTab} />
+      {!box.data ? (
+        <BoxStatus loading={box.isLoading} />
+      ) : tab === "box" ? (
         <BoxScore box={box.data} />
-      ) : box.isLoading ? (
-        <Loading what="Loading the box score from ESPN" />
       ) : (
-        <div className="empty">ESPN's box score isn't available right now. Try again in a minute.</div>
+        <>
+          <TopPerformers box={box.data} />
+          <WinChanceChart box={box.data} />
+          <TeamStats box={box.data} />
+        </>
       )}
       <p className="muted small">
         This game is from before the site's forecasts began, so there's no forecast or grade for it.
       </p>
     </section>
   );
+}
+
+type Tab = "game" | "forecast" | "box";
+
+/** Switches between a game's views, so the page isn't one long scroll. */
+function Tabs({ tabs, value, onChange }: { tabs: { key: Tab; label: string }[]; value: Tab; onChange: (t: Tab) => void }) {
+  return (
+    <div className="tabs" role="tablist">
+      {tabs.map((t) => (
+        <button key={t.key} type="button" role="tab" aria-selected={t.key === value} className={`tab ${t.key === value ? "active" : ""}`} onClick={() => onChange(t.key)}>
+          {t.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** What a started game's tab shows while ESPN's numbers load or when they won't. */
+function BoxStatus({ loading }: { loading: boolean }) {
+  return loading
+    ? <Loading what="Loading the game stats from ESPN" />
+    : <div className="empty">ESPN's game stats aren't available right now. Try again in a minute.</div>;
 }
 
 /** The logo and the team's name in a game's header: one link to the team's page. */
@@ -79,6 +108,7 @@ function CurrentGame({ id }: { id: string }) {
   const live = useLiveScoreboard(g0?.date ?? null, g0 ? [g0] : undefined);
   const merged = g0 ? (mergeLive(g0, live.data?.get(g0.id)) as GameDetail) : undefined;
   const box = useLiveBox(id, !!merged && merged.state !== "pre");
+  const [tab, setTab] = useState<Tab>("game");
 
   if (game.isLoading) return <Loading />;
   if (game.error instanceof NotFound) return <div className="empty">No forecast for this game. <Link to="/games">Back to today's games</Link></div>;
@@ -88,6 +118,8 @@ function CurrentGame({ id }: { id: string }) {
   const started = g.state !== "pre" && !g.postponed;
   // before tip-off the latest forecast; once the game is on, the locked one (the number that gets graded)
   const shown: Forecast | Lock | undefined = started ? (lock ?? g.current ?? undefined) : (g.current ?? lock);
+  // a game that has started opens on what is happening; the forecast is one tab over
+  const view: Tab = started ? tab : "forecast";
   const shownLabel =
     shown && shown === g.current ? (started ? "Last forecast before tip-off (not locked)" : "Current forecast")
     : lock?.basis === "final" ? "Locked forecast" : "Early locked forecast";
@@ -95,13 +127,13 @@ function CurrentGame({ id }: { id: string }) {
   return (
     <section className="game-page">
       <div className="crumbs small">
-        <Link to={`/day/${g.date}`}>← {longDate(g.date)}</Link>
+        <Link to="/">← Back to games</Link>
       </div>
-      <header className="game-hero card">
+      <header className={`game-hero ${started ? "" : "ruled"}`}>
         <div className="hero-team">
           <HeroTeam abbr={g.away} name={g.teams.away.name} />
-          {g.records && <div className="muted small">{g.records.away}</div>}
-          {started && <div className="hero-score">{g.away_pts ?? ""}</div>}
+          {g.records && <div className="small"><WinLoss record={g.records.away} /></div>}
+          {started && <div className={`hero-score ${ptsClass(g.away_pts, g.home_pts)}`}>{g.away_pts ?? ""}</div>}
         </div>
         <div className="hero-mid">
           <div className={g.state === "in" ? "live-dot" : "muted"}>
@@ -114,10 +146,19 @@ function CurrentGame({ id }: { id: string }) {
             <div className="hero-pred">
               <div className="muted small">{shownLabel}</div>
               <div className="hero-pred-score">
-                {num(shown.away_pts, 0)} – {num(shown.home_pts, 0)}
+                <span className={ptsClass(shown.away_pts, shown.home_pts)}>{num(shown.away_pts, 0)}</span> <span className="rec-sep">-</span> <span className={ptsClass(shown.home_pts, shown.away_pts)}>{num(shown.home_pts, 0)}</span>
               </div>
-              <div className="small">
-                {spreadLabel(g.home, g.away, shown.margin)} · O/U {num(shown.total, 1)}
+              <div className="hero-lines small">
+                <div className="hero-line">
+                  <span className="hero-line-label"><ColTip label="Spread" tip={SPREAD_TIP} /></span>
+                  <b>{spreadLabel(g.home, g.away, shown.margin)}</b>
+                  <span className="muted">{spreadWords(g.home, g.away, shown.margin, (a) => (a === g.home ? g.teams.home.name : g.teams.away.name))}</span>
+                </div>
+                <div className="hero-line">
+                  <span className="hero-line-label"><ColTip label="Total" tip={TOTAL_TIP} /></span>
+                  <b>O/U {num(shown.total, 1)}</b>
+                  <span className="muted">{totalWords(shown.total)}</span>
+                </div>
               </div>
             </div>
           )}
@@ -126,77 +167,99 @@ function CurrentGame({ id }: { id: string }) {
         </div>
         <div className="hero-team">
           <HeroTeam abbr={g.home} name={g.teams.home.name} />
-          {g.records && <div className="muted small">{g.records.home}</div>}
-          {started && <div className="hero-score">{g.home_pts ?? ""}</div>}
+          {g.records && <div className="small"><WinLoss record={g.records.home} /></div>}
+          {started && <div className={`hero-score ${ptsClass(g.home_pts, g.away_pts)}`}>{g.home_pts ?? ""}</div>}
         </div>
       </header>
 
-      {shown && (
-        <div className="card">
-          <h2>Win chance</h2>
-          <WinBar pHome={shown.p_home} away={g.away} home={g.home} />
-          <h2>Why this number</h2>
-          <Breakdown steps={shown.steps} home={g.home} away={g.away} margin={shown.margin} />
-          <p className="muted small">
-            Points of margin from each layer. Team ratings come from past games, recent ones counting most;
-            injuries & roster compares who is expected to play with the players the ratings were built on; rest & travel covers
-            back-to-backs, dense stretches, distance and altitude.
-          </p>
-        </div>
+      {started && (
+        <Tabs tabs={[{ key: "game", label: "Game" }, { key: "forecast", label: "Forecast" }, { key: "box", label: "Box score" }]} value={view} onChange={setTab} />
       )}
 
-      {(shown || g.state === "pre") && (
-        <div className="card">
-          <h2>Injuries and who moves the number</h2>
-          <div className="two-col">
-            {(["away", "home"] as const).map((s) => (
-              <TeamAvailability
-                key={s}
-                team={g[s]}
-                players={!shown ? [] : "teams" in shown && shown.teams ? shown.teams[s].players : (shown as Lock).players[s]}
-                injuries={g.state === "pre" ? g.injuries[s] : null}
-                gameDate={g.date}
-              />
-            ))}
-          </div>
-          <p className="muted small">
-            {g.state === "pre"
-              ? "Players whose expected minutes move the forecast, then the rest of the injury report. Statuses update with each report until the forecast locks."
-              : "The players who moved the locked forecast, with their status when it locked."}
-          </p>
-        </div>
+      {view === "game" && (
+        box.data ? (
+          <>
+            <TopPerformers box={box.data} />
+            <WinChanceChart box={box.data} forecast={shown?.p_home} />
+            <TeamStats box={box.data} />
+          </>
+        ) : <BoxStatus loading={box.isLoading} />
       )}
 
-      {lock && <Benchmarks lock={lock} home={g.home} away={g.away} />}
+      {view === "box" && (box.data ? <BoxScore box={box.data} /> : <BoxStatus loading={box.isLoading} />)}
 
-      {started && box.data && <BoxScore box={box.data} />}
+      {view === "forecast" && (
+        <>
+          {shown && (
+            <>
+              <div className="section">
+                <h2>Win chance</h2>
+                <WinBar pHome={shown.p_home} away={g.away} home={g.home} link />
+              </div>
+              <div className="section">
+                <h2>Why this number</h2>
+                <Breakdown steps={shown.steps} home={g.home} away={g.away} margin={shown.margin} />
+                <p className="muted small">
+                  Points of margin from each layer. Team ratings come from past games, recent ones counting most;
+                  injuries & roster compares who is expected to play with the players the ratings were built on; rest & travel covers
+                  back-to-backs, dense stretches, distance and altitude.
+                </p>
+              </div>
+            </>
+          )}
 
-      {g.current && "teams" in g.current && (
-        <div className="card">
-          <h2>Team ratings</h2>
-          <div className="scroll-x">
-          <table className="table compact">
-            <thead>
-              <tr><th /><th className="num">Net</th><th className="num">Offense</th><th className="num">Defense</th><th className="num">Pace</th></tr>
-            </thead>
-            <tbody>
-              {(["away", "home"] as const).map((s) => {
-                const t = g.current!.teams[s];
-                return (
-                  <tr key={s}>
-                    <td><TeamMark abbr={s === "home" ? g.home : g.away} link /></td>
-                    <td className="num">{signed(t.net)}</td>
-                    <td className="num">{signed(t.off)}</td>
-                    <td className="num">{signed(t.def)}</td>
-                    <td className="num">{num(t.pace)}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-          </div>
-          <p className="muted small">Points per 100 possessions above league average (defense: fewer allowed is higher). Pace: possessions per 48 minutes.</p>
-        </div>
+          {(shown || g.state === "pre") && (
+            <div className="section">
+              <h2>Injuries and who moves the number</h2>
+              <div className="two-col">
+                {(["away", "home"] as const).map((s) => (
+                  <TeamAvailability
+                    key={s}
+                    team={g[s]}
+                    players={!shown ? [] : "teams" in shown && shown.teams ? shown.teams[s].players : (shown as Lock).players[s]}
+                    injuries={g.state === "pre" ? g.injuries[s] : null}
+                    gameDate={g.date}
+                  />
+                ))}
+              </div>
+              <p className="muted small">
+                {g.state === "pre"
+                  ? "Players whose expected minutes move the forecast, then the rest of the injury report. Statuses update with each report until the forecast locks."
+                  : "The players who moved the locked forecast, with their status when it locked."}
+              </p>
+            </div>
+          )}
+
+          {lock && <Benchmarks lock={lock} home={g.home} away={g.away} />}
+
+          {g.current && "teams" in g.current && (
+            <div className="section">
+              <h2>Team ratings</h2>
+              <div className="scroll-x">
+              <table className="table compact">
+                <thead>
+                  <tr><th /><th className="num">Net</th><th className="num">Offense</th><th className="num">Defense</th><th className="num">Pace</th></tr>
+                </thead>
+                <tbody>
+                  {(["away", "home"] as const).map((s) => {
+                    const t = g.current!.teams[s];
+                    return (
+                      <tr key={s}>
+                        <td><TeamMark abbr={s === "home" ? g.home : g.away} link /></td>
+                        <td className="num">{signed(t.net)}</td>
+                        <td className="num">{signed(t.off)}</td>
+                        <td className="num">{signed(t.def)}</td>
+                        <td className="num">{num(t.pace)}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              </div>
+              <p className="muted small">Points per 100 possessions above league average (defense: fewer allowed is higher). Pace: possessions per 48 minutes.</p>
+            </div>
+          )}
+        </>
       )}
     </section>
   );
@@ -205,7 +268,7 @@ function CurrentGame({ id }: { id: string }) {
 function Benchmarks({ lock, home, away }: { lock: Lock; home: string; away: string }) {
   const b = lock.benchmarks ?? ({} as Lock["benchmarks"]);
   return (
-    <div className="card">
+    <div className="section">
       <h2>Locked forecast and benchmarks</h2>
       <p className="muted small">
         {lock.basis === "final" ? "Final" : "Early"} lock at {dateTime(lock.locked_at)} (model {lock.model_version}).
@@ -213,7 +276,7 @@ function Benchmarks({ lock, home, away }: { lock: Lock; home: string; away: stri
       <div className="scroll-x">
       <table className="table compact">
         <thead>
-          <tr><th /><th className="num"><span className="team-mark"><TeamLogo abbr={home} size={16} />{home} wins</span></th><th className="num">Spread</th><th className="num">Total</th></tr>
+          <tr><th /><th className="num"><span className="team-mark"><TeamLogo abbr={home} size={16} />{home} wins</span></th><th className="num"><ColTip label="Spread" tip={SPREAD_TIP} /></th><th className="num"><ColTip label="Total" tip={TOTAL_TIP} /></th></tr>
         </thead>
         <tbody>
           <tr><td>This model</td><td className="num">{pct(lock.p_home)}</td><td className="num">{spreadLabel(home, away, lock.margin)}</td><td className="num">{num(lock.total)}</td></tr>
@@ -236,7 +299,7 @@ function Benchmarks({ lock, home, away }: { lock: Lock; home: string; away: stri
 function BoxScore({ box }: { box: NonNullable<ReturnType<typeof useLiveBox>["data"]> }) {
   const cols = ["MIN", "PTS", "REB", "AST", "FG", "3PT", "+/-"];
   return (
-    <div className="card">
+    <div className="section">
       <h2>Box score {box.state === "in" && <span className="live-dot small">live</span>}</h2>
       <div className="scroll-x">
       <table className="table compact linescore">

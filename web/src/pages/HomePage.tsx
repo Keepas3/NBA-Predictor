@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import type { FormGame, GameSummary, NextGame, StandingRow } from "../api";
 import { NotFound, useDay, useDaysIndex, useMeta, usePastStandings, useStandings } from "../api";
+import { Calendar, dayHref, ViewSwitch, type CalendarView } from "../components/Calendar";
 import { pastGameLink, SeasonSelect, useSeasonParam } from "../components/seasons";
-import { ColTip, Failed, GradeMark, LockBadge, Loading, TeamLogo, TeamMark, TeamName } from "../components/bits";
-import { dayLabel, etDate, minus, num, parseStreak, pct, shortDate, spreadLabel, tipTime, weekdayOrDate, winPct } from "../format";
+import { ColTip, Failed, GradeMark, LockBadge, Loading, TeamLogo, TeamMark, TeamName, WinLoss } from "../components/bits";
+import { dayLabel, etDate, longDate, minus, num, parseStreak, pct, ptsClass, shortDate, SPREAD_TIP, spreadLabel, TOTAL_TIP, tipTime, weekdayOrDate, winPct } from "../format";
 import { mergeLive, useLiveScoreboard } from "../live";
 
 /** Today plus the next few game days get a tab each (and the last day with games, for its results). */
@@ -27,14 +28,26 @@ function UpcomingGames() {
   const index = useDaysIndex();
   const today = etDate();
   const all = index.data?.days ?? [];
-  const upcoming = all.filter((d) => d.date >= today && d.games > 0).slice(0, UPCOMING_DAYS);
-  const recent = [...all].reverse().find((d) => d.date < today && d.games > 0);
+  // games that day: a count, null when it's on the schedule but further out than the coming week
+  const count = new Map(all.map((d) => [d.date, d.games]));
+  const upcoming = all.filter((d) => d.date >= today && (d.games ?? 0) > 0).slice(0, UPCOMING_DAYS);
+  const recent = [...all].reverse().find((d) => d.date < today && (d.games ?? 0) > 0);
   const days = recent ? [recent, ...upcoming] : upcoming;
+  const [view, setView] = useState<CalendarView>("days");
   const [picked, setPicked] = useState<string | null>(null);
   // open on today (or the next game day); the last day's results are a click away
-  const selected = days.find((d) => d.date === picked)?.date ?? upcoming[0]?.date ?? recent?.date ?? null;
-  const day = useDay(selected);
-  const live = useLiveScoreboard(selected, day.data?.games);
+  const fallback = upcoming[0]?.date ?? recent?.date ?? null;
+  const pickable = view === "days" ? days.some((d) => d.date === picked) : !!picked && count.has(picked);
+  const selected = pickable ? picked : fallback;
+  const loaded = selected !== null && typeof count.get(selected) === "number";
+  const day = useDay(loaded ? selected : null);
+  // shown or folded away (remembered on this device); folded, nothing polls for live scores
+  const [open, setOpen] = useState(() => localStorage.getItem("games-open") !== "0");
+  const toggle = () => {
+    localStorage.setItem("games-open", open ? "0" : "1");
+    setOpen(!open);
+  };
+  const live = useLiveScoreboard(open && loaded ? selected : null, day.data?.games);
   const order = { in: 0, pre: 1, post: 2 } as const;
   const games = (day.data?.games ?? [])
     .map((g) => mergeLive(g, live.data?.get(g.id)))
@@ -42,17 +55,36 @@ function UpcomingGames() {
   const anyStarted = games.some((g) => g.state !== "pre" && !g.postponed);
 
   return (
-    <div className="card">
+    <div className="section">
       <div className="section-head">
-        <h2>Games</h2>
-        <Link to={selected ? `/day/${selected}` : "/games"} className="small">Any date or past season →</Link>
+        <h2>
+          <button type="button" className="fold" aria-expanded={open} aria-controls="games-body" onClick={toggle} title={open ? "Hide games" : "Show games"}>
+            <span className="fold-chevron" aria-hidden>▾</span>Games
+          </button>
+        </h2>
+        <div className="games-tools">
+          {open ? (
+            <>
+              <ViewSwitch view={view} onChange={setView} />
+              <Link to={loaded ? dayHref(selected, view) : "/games"} className="small wide-only">Any date or past season →</Link>
+            </>
+          ) : (
+            upcoming[0] && (
+              <span className="muted small">
+                <TabName date={upcoming[0].date} today={today} />: {upcoming[0].games} {upcoming[0].games === 1 ? "game" : "games"}
+              </span>
+            )
+          )}
+        </div>
       </div>
+      {open && (
+      <div id="games-body">
       {index.isLoading && <Loading what="Loading games" />}
       {index.error && <Failed error={index.error} />}
-      {index.data && days.length === 0 && (
+      {index.data && view === "days" && days.length === 0 && (
         <p className="muted">No games scheduled in the coming days. <Link to="/games">Browse by date</Link></p>
       )}
-      {days.length > 0 && (
+      {view === "days" && days.length > 0 && (
         <div className="day-tabs" role="group" aria-label="Game day">
           {days.map((d) => (
             <button
@@ -68,6 +100,27 @@ function UpcomingGames() {
           ))}
         </div>
       )}
+      {view !== "days" && all.length > 0 && (
+        <Calendar
+          key={view}
+          view={view}
+          count={count}
+          first={all[0].date}
+          last={all[all.length - 1].date}
+          today={today}
+          selected={selected}
+          onPick={setPicked}
+        />
+      )}
+      {view !== "days" && selected && (
+        <h3 className="cal-picked">
+          {longDate(selected)}
+          {loaded && <Link to={dayHref(selected, view)} className="small">Open the day →</Link>}
+        </h3>
+      )}
+      {selected && !loaded && count.get(selected) === null && (
+        <p className="muted">Games are on the schedule for this day. Matchups and forecasts appear here about a week ahead.</p>
+      )}
       {selected && day.isLoading && <Loading what="Loading games" />}
       {day.error && !(day.error instanceof NotFound) && <Failed error={day.error} />}
       {games.length > 0 && (
@@ -76,12 +129,12 @@ function UpcomingGames() {
             <thead>
               <tr>
                 <th><ColTip label="Time" tip="Tip-off time, in your time zone. Once a game starts: the game clock, then Final." /></th>
-                <th><ColTip label="Game" tip="Away team first, home team second (on phones, the away team is on top). Click a game for the full forecast." /></th>
+                <th><ColTip label="Game" tip="Away team first, home team second (on phones, the away team is on top). Click a team for its page; click the time or the forecast for the game." /></th>
                 {anyStarted && <th className="num"><ColTip label="Score" tip="The live or final score, away team first." /></th>}
                 <th className="num"><ColTip label="Forecast" tip="Our predicted final score, away team first." /></th>
                 <th><ColTip label={<><span className="wide-only">Win chance</span><span className="narrow-only">Win</span></>} tip="The team we favour, and its chance to win." /></th>
-                <th className="num wide-only"><ColTip label="Spread" tip="The predicted winning margin, written like a betting line: MIA −11.0 means Miami by 11 points." /></th>
-                <th className="num wide-only"><ColTip label="Total" tip="Predicted combined points for both teams (the over/under)." /></th>
+                <th className="num wide-only"><ColTip label="Spread" tip={SPREAD_TIP} /></th>
+                <th className="num wide-only"><ColTip label="Total" tip={TOTAL_TIP} /></th>
                 <th className="wide-only" aria-label="Lock or result" />
               </tr>
             </thead>
@@ -93,9 +146,11 @@ function UpcomingGames() {
       )}
       {games.length > 0 && (
         <p className="muted small">
-          Forecasts update with each injury report until they lock 40 to 5 minutes before tip-off. Open a game for the
-          reasons behind its number.
+          Forecasts update with each injury report until they lock 40 to 5 minutes before tip-off. Click a game's time for
+          the reasons behind its number, or a team for its page.
         </p>
+      )}
+      </div>
       )}
     </div>
   );
@@ -116,23 +171,24 @@ function TabName({ date, today }: { date: string; today: string }) {
 }
 
 /** Logo and nickname ("Celtics"); logo and abbreviation on phones. */
+/** A team in the games table: opens the team's page. */
 function MatchupSide({ abbr }: { abbr: string }) {
   return (
-    <span className="team-mark">
+    <Link to={`/team/${abbr}`} className="team-mark team-link">
       <TeamLogo abbr={abbr} size={20} />
-      <span className="wide-only"><TeamName abbr={abbr} /></span>
-      <span className="narrow-only">{abbr}</span>
-    </span>
+      <span className="wide-only team-mark-text"><TeamName abbr={abbr} /></span>
+      <span className="narrow-only team-mark-text">{abbr}</span>
+    </Link>
   );
 }
 
 /** "121–125" on one line; on phones the two numbers stack beside the stacked teams. */
-function Pair({ away, home }: { away: string | number; home: string | number }) {
+function Pair({ away, home }: { away: number; home: number }) {
   return (
     <span className="pair">
-      <span>{away}</span>
-      <span className="pair-sep">–</span>
-      <span>{home}</span>
+      <span className={ptsClass(away, home)}>{num(away, 0)}</span>
+      <span className="pair-sep rec-sep">-</span>
+      <span className={ptsClass(home, away)}>{num(home, 0)}</span>
     </span>
   );
 }
@@ -142,29 +198,27 @@ function GameRow({ g, showScore }: { g: GameSummary; showScore: boolean }) {
   const started = g.state !== "pre" && !g.postponed;
   const fav = f ? (f.p_home >= 0.5 ? g.home : g.away) : null;
   const status = g.postponed ? "Postponed" : g.state === "pre" ? tipTime(g.tip) : g.detail ?? (g.state === "post" ? "Final" : "Live");
-  const matchup = (
-    <>
-      <span className="matchup-teams">
-        <MatchupSide abbr={g.away} />
-        <span className="muted at"> @ </span>
-        <MatchupSide abbr={g.home} />
-      </span>
-    </>
-  );
+  // the time and the numbers open the game; the teams open their own pages
+  const toGame = (children: ReactNode, label?: string) =>
+    g.has_page ? <Link to={`/game/${g.id}`} className="game-link" aria-label={label}>{children}</Link> : children;
   return (
     <tr>
-      <td className={`nowrap status-cell ${g.state === "in" ? "live-dot" : "muted"}`}>{status}</td>
+      <td className={`nowrap status-cell ${g.state === "in" ? "live-dot" : "muted"}`}>
+        {toGame(<>{status}{g.has_page && <span className="game-link-arrow" aria-hidden> ›</span>}</>, `${status}: ${g.away} at ${g.home}, game details`)}
+      </td>
       <td className="nowrap">
-        {g.has_page ? (
-          <Link to={`/game/${g.id}`} className="row-link" aria-label={`${g.away} at ${g.home}, details`}>{matchup}</Link>
-        ) : matchup}
+        <span className="matchup-teams">
+          <MatchupSide abbr={g.away} />
+          <span className="muted at"> @ </span>
+          <MatchupSide abbr={g.home} />
+        </span>
       </td>
       {showScore && (
-        <td className="num score-cell">{started && g.away_pts !== null && g.home_pts !== null ? <Pair away={g.away_pts} home={g.home_pts} /> : ""}</td>
+        <td className="num score-cell">{started && g.away_pts !== null && g.home_pts !== null ? toGame(<Pair away={g.away_pts} home={g.home_pts} />) : ""}</td>
       )}
-      <td className="num">{f ? <Pair away={num(f.away_pts, 0)} home={num(f.home_pts, 0)} /> : "–"}</td>
+      <td className="num">{f ? toGame(<Pair away={f.away_pts} home={f.home_pts} />) : "–"}</td>
       <td className="nowrap">
-        {f && fav ? <><TeamMark abbr={fav} size={18} className="fav-mark" /> {pct(Math.max(f.p_home, 1 - f.p_home))}</> : <span className="muted">–</span>}
+        {f && fav ? <><TeamMark abbr={fav} size={18} className="fav-mark" link /> {pct(Math.max(f.p_home, 1 - f.p_home))}</> : <span className="muted">–</span>}
       </td>
       <td className="num wide-only">{f ? spreadLabel(g.home, g.away, f.margin) : "–"}</td>
       <td className="num wide-only">{f ? num(f.total, 1) : "–"}</td>
@@ -194,7 +248,7 @@ function Standings() {
         </p>
       )}
       {standings.data?.conferences.map((c) => (
-        <div className="card" key={c.name}>
+        <div className="section" key={c.name}>
           <h3>{c.name}</h3>
           <div className="scroll-x">
             <table className="table compact standings-table">
@@ -263,12 +317,12 @@ function StandingsRow({ t, i, today, season }: { t: StandingRow; i: number; toda
           <span className="narrow-only">{t.abbr}</span>
         </Link>
       </td>
-      <td className="num">{t.wins}</td>
-      <td className="num">{t.losses}</td>
+      <td className="num rec-w">{t.wins}</td>
+      <td className="num rec-l">{t.losses}</td>
       <td className="num wide-only">{winPct(t.wins, t.losses)}</td>
       <td className="num">{minus(t.gb)}</td>
-      <td className="num wide-lg">{t.home}</td>
-      <td className="num wide-lg">{t.road}</td>
+      <td className="num wide-lg"><WinLoss record={t.home} /></td>
+      <td className="num wide-lg"><WinLoss record={t.road} /></td>
       <td className="num wide-lg"><Streak s={t.streak} /></td>
       <td className="num wide-only">{minus(t.diff)}</td>
       <td className="nowrap"><Form games={t.form ?? []} season={season} /></td>

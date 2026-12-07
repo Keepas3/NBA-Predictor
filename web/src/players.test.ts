@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { expandLog, foldName, pct1, positionName } from "./components/players";
-import { seasonLabel } from "./format";
+import { addMonths, monthGrid, ptsClass, seasonLabel, weekStart } from "./format";
 
 describe("player helpers", () => {
   it("matches names across accents, case and punctuation", () => {
@@ -45,8 +45,35 @@ describe("past game logs", () => {
     expect(sat.pts).toBeUndefined();
   });
 
+  it("lays out weeks and months, Sunday first", () => {
+    expect(weekStart("2026-12-07")).toBe("2026-12-06"); // a Monday -> the Sunday before
+    expect(weekStart("2026-12-06")).toBe("2026-12-06");
+    expect(addMonths("2026-12-07", 1)).toBe("2027-01-01");
+    expect(addMonths("2027-01-31", -1)).toBe("2026-12-01");
+    const dec = monthGrid("2026-12-15");
+    expect(dec.length).toBe(5);
+    expect(dec[0]).toEqual([null, null, "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05"]); // Dec 1 is a Tuesday
+    expect(dec[4].filter(Boolean).pop()).toBe("2026-12-31");
+  });
+
   it("names seasons by their two years", () => {
     expect(seasonLabel(2025)).toBe("2024-25");
     expect(seasonLabel(2000)).toBe("1999-00");
+  });
+});
+
+describe("ptsClass", () => {
+  it("is green ahead, red behind, grey level", () => {
+    expect(ptsClass(110, 104)).toBe("pts-win");
+    expect(ptsClass(104, 110)).toBe("pts-lose");
+    expect(ptsClass(98, 98)).toBe("pts-tie");
+  });
+  it("compares forecasts as shown, in whole points", () => {
+    expect(ptsClass(112.4, 111.6)).toBe("pts-tie");
+    expect(ptsClass(112.6, 111.4)).toBe("pts-win");
+  });
+  it("leaves missing scores uncoloured", () => {
+    expect(ptsClass(null, 100)).toBe("");
+    expect(ptsClass(100, undefined)).toBe("");
   });
 });

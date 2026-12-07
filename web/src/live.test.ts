@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mergeLive, parseScoreboard, parseSummary, pollInterval } from "./live";
+import { elapsedSeconds, mergeLive, parseScoreboard, parseSummary, pollInterval } from "./live";
 import { dayLabel, etDate, minus, niceTicks, parseStreak, sameWord, shiftDate, signed, spreadLabel, weekdayOrDate, winPct } from "./format";
 import type { GameSummary } from "./api";
 
@@ -109,6 +109,43 @@ describe("summary box score", () => {
     expect(box?.teams.home.players[0].stats.PTS).toBe("21");
     expect(box?.teams.home.stats.FG).toBe("40-80");
   });
+
+  it("places ESPN's win chances on a game clock", () => {
+    expect(elapsedSeconds(1, "12:00")).toBe(0);
+    expect(elapsedSeconds(2, "5:12")).toBe(720 + 720 - 312);
+    expect(elapsedSeconds(4, "45.3")).toBeCloseTo(2880 - 45.3);
+    expect(elapsedSeconds(5, "5:00")).toBe(2880); // overtime periods are five minutes
+    expect(elapsedSeconds(5, "0.0")).toBe(3180);
+  });
+
+  it("reads win chance and each team's leaders", () => {
+    const box = parseSummary({
+      header: { competitions: [{ status: { type: { state: "in", shortDetail: "Q5 1:00" } }, competitors: [
+        { id: "14", homeAway: "home" }, { id: "27", homeAway: "away" },
+      ] }] },
+      plays: [
+        { id: "a", period: { number: 1 }, clock: { displayValue: "11:30" } },
+        { id: "b", period: { number: 5 }, clock: { displayValue: "1:00" } },
+      ],
+      winprobability: [
+        { playId: "a", homeWinPercentage: 0.55 },
+        { playId: "gone", homeWinPercentage: 0.9 }, // a play that isn't listed is skipped
+        { playId: "b", homeWinPercentage: 0.31 },
+      ],
+      leaders: [{ team: { id: "14" }, leaders: [
+        { name: "assists", leaders: [{ athlete: { id: "9", displayName: "Davion Mitchell" }, mainStat: { value: "12", label: "AST" }, summary: "2 TO, 37 MIN" }] },
+        { name: "points", leaders: [{ athlete: { id: "7", displayName: "Giannis Antetokounmpo" }, mainStat: { value: "29", label: "PTS" }, summary: "13/20 FG" }] },
+        { name: "rating", leaders: [{ athlete: { displayName: "Someone" } }] },
+      ] }],
+    });
+    expect(box?.winProb).toEqual([
+      { t: 30, home: 0.55, label: "Q1 11:30" },
+      { t: 2880 + 240, home: 0.31, label: "OT1 1:00" },
+    ]);
+    expect(box?.periods).toBe(5);
+    expect(box?.leaders.home.map((l) => [l.stat, l.name, l.value])).toEqual([["PTS", "Giannis Antetokounmpo", "29"], ["AST", "Davion Mitchell", "12"]]);
+    expect(box?.leaders.away).toEqual([]);
+  });
 });
 
 describe("format", () => {
@@ -121,8 +158,8 @@ describe("format", () => {
     expect(shiftDate("2026-11-30", 1)).toBe("2026-12-01");
   });
   it("labels spreads from the home margin", () => {
-    expect(spreadLabel("MIA", "WSH", 10.4)).toBe("MIA −10.5");
-    expect(spreadLabel("MIA", "WSH", -3.1)).toBe("WSH −3.0");
+    expect(spreadLabel("MIA", "WSH", 10.4)).toBe("MIA -10.5");
+    expect(spreadLabel("MIA", "WSH", -3.1)).toBe("WSH -3.0");
     expect(spreadLabel("MIA", "WSH", 0.1)).toBe("Pick'em");
   });
   it("never shows a signed zero", () => {

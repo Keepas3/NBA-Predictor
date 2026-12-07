@@ -4,7 +4,7 @@ import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Sca
 import type { Metrics } from "../api";
 import { useMeta, useTrackRecord } from "../api";
 import { Failed, GradeMark, Loading, TeamMark } from "../components/bits";
-import { num, pct, shortDate } from "../format";
+import { num, pct, ptsClass, shortDate } from "../format";
 
 const tooltipStyle = { background: "var(--surface-2)", border: "1px solid var(--border)", borderRadius: 8 };
 const axisTick = { fill: "var(--text-secondary)", fontSize: 12 };
@@ -47,7 +47,7 @@ export function TrackRecordPage() {
       </div>
 
       {s.head_to_head && Object.keys(s.head_to_head).length > 0 && (
-        <div className="card">
+        <div className="section">
           <h2>Against the benchmarks</h2>
           <p className="muted small">On the same games: only those where the benchmark was captured at lock time.</p>
           <table className="table compact">
@@ -65,7 +65,7 @@ export function TrackRecordPage() {
 
       <div className="two-col">
         {s.calibration && s.calibration.length > 0 && (
-          <div className="card">
+          <div className="section">
             <h2>Calibration</h2>
             <p className="muted small">When the favourite is given X%, does it win X% of the time? Dots on the diagonal = honest probabilities. Dot size: games.</p>
             <div className="chart" style={{ height: 260 }}>
@@ -84,7 +84,7 @@ export function TrackRecordPage() {
           </div>
         )}
         {s.weekly && s.weekly.length > 1 && (
-          <div className="card">
+          <div className="section">
             <h2>Winners picked, by week</h2>
             <div className="chart" style={{ height: 260 }}>
               <ResponsiveContainer>
@@ -102,7 +102,7 @@ export function TrackRecordPage() {
         )}
       </div>
 
-      <div className="card scroll-x">
+      <div className="section scroll-x">
         <h2>Every graded game</h2>
         <table className="table compact">
           <thead><tr><th>Date</th><th>Game</th><th className="num">Forecast</th><th className="num">Final</th><th className="num">Home win %</th><th className="num">BPI</th><th className="num">Market</th><th /></tr></thead>
@@ -111,8 +111,8 @@ export function TrackRecordPage() {
               <tr key={g.game_id}>
                 <td>{shortDate(g.date)}</td>
                 <td className="nowrap"><Link to={`/game/${g.game_id}`} className="row-link"><TeamMark abbr={g.away} size={18} /> @ <TeamMark abbr={g.home} size={18} /></Link></td>
-                <td className="num">{num(g.pred_away_pts, 0)}–{num(g.pred_home_pts, 0)}</td>
-                <td className="num">{g.away_pts}–{g.home_pts}</td>
+                <td className="num"><span className={ptsClass(g.pred_away_pts, g.pred_home_pts)}>{num(g.pred_away_pts, 0)}</span><span className="rec-sep">-</span><span className={ptsClass(g.pred_home_pts, g.pred_away_pts)}>{num(g.pred_home_pts, 0)}</span></td>
+                <td className="num"><span className={ptsClass(g.away_pts, g.home_pts)}>{g.away_pts}</span><span className="rec-sep">-</span><span className={ptsClass(g.home_pts, g.away_pts)}>{g.home_pts}</span></td>
                 <td className="num">{pct(g.p_home)}</td>
                 <td className="num">{pct(g.bpi_home)}</td>
                 <td className="num">{pct(g.market_p_home)}</td>

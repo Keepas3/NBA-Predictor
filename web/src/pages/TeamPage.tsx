@@ -2,8 +2,9 @@ import { Link, useParams } from "react-router";
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { NotFound, useTeam } from "../api";
 import { GameCard } from "../components/GameCard";
-import { Failed, Loading, StatusPill, TeamLogo } from "../components/bits";
-import { etDate, niceTicks, num, sameWord, shortDate, signed } from "../format";
+import { RosterTable } from "../components/RosterTable";
+import { Failed, Loading, TeamLogo, WinLoss } from "../components/bits";
+import { etDate, niceTicks, num, shortDate, signed } from "../format";
 
 export function TeamPage() {
   const { abbr = "" } = useParams();
@@ -25,7 +26,7 @@ export function TeamPage() {
         <div>
           <h1>{t.team.name}</h1>
           <div className="muted">
-            {t.rating.record} · {t.team.conference}ern Conference, {t.team.division} · power rank #{t.rank}
+            <WinLoss record={t.rating.record} /> · {t.team.conference}ern Conference, {t.team.division} · power rank #{t.rank}
           </div>
         </div>
       </header>
@@ -38,7 +39,7 @@ export function TeamPage() {
       </div>
 
       {t.history.length > 1 && (
-        <div className="card">
+        <div className="section">
           <h2>Net rating this season</h2>
           <div className="chart" style={{ height: 220 }}>
             <ResponsiveContainer>
@@ -73,36 +74,9 @@ export function TeamPage() {
         </>
       )}
 
-      <div className="card">
+      <div className="section">
         <h2>Roster</h2>
-        <div className="scroll-x">
-          <table className="table compact">
-            <thead>
-              <tr>
-                <th>Player</th><th>Pos</th>
-                <th className="num" title="Recent minutes per game">Min</th>
-                <th className="num" title="Games played this season">GP</th>
-                <th className="num" title="Points of margin per game he is worth to the team vs an average player in his minutes">Impact</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {t.roster.map((p) => (
-                <tr key={p.id ?? p.name}>
-                  <td>
-                    {p.jersey ? <span className="muted">#{p.jersey} </span> : null}
-                    {p.id ? <Link to={`/player/${p.id}`} className="player-link">{p.name}</Link> : p.name}
-                  </td>
-                  <td>{p.pos}</td>
-                  <td className="num">{num(p.minutes, 0)}</td>
-                  <td className="num">{p.games}</td>
-                  <td className="num">{p.impact === null ? "–" : signed(p.impact)}</td>
-                  <td><StatusPill status={p.status} /> <span className="muted small">{sameWord(p.injury, p.status) ? "" : p.injury ?? ""}</span></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <RosterTable roster={t.roster} />
       </div>
 
       {recent.length > 0 && (

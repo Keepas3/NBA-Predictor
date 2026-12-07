@@ -92,9 +92,15 @@ def test_replay_forecast_lock_export(tmp_path, monkeypatch, no_network):
     games = pd.concat([games, pd.DataFrame([off])[GAME_COLUMNS]], ignore_index=True)
     out = tmp_path / "site"
     rosters[TEAMS[0]].append({"id": "new1", "displayName": "Just Signed", "age": 21, "headshot": True})
+    later = dt.date.fromisoformat(games["date"].max()) + dt.timedelta(days=40)
     digest = site.export(games, state, forecasts, store.read_jsonl("predictions.jsonl"), params,
-                         Availability(injuries=injuries, rosters=rosters), history, now, out_dir=out, box=box)
+                         Availability(injuries=injuries, rosters=rosters), history, now, out_dir=out, box=box,
+                         schedule=[later])
     assert digest
+    # the calendar: dates past the weekly window are listed without games
+    index = json.loads((out / "days" / "index.json").read_text())
+    assert index["days"][-1] == {"date": later.isoformat(), "games": None}
+    assert all(isinstance(d["games"], int) for d in index["days"][:-1])
     # players: a list with season averages and a page each
     players = json.loads((out / "players.json").read_text(encoding="utf-8"))["players"]
     assert "new1" in json.loads((out / "players.json").read_text(encoding="utf-8"))["page_ids"]
@@ -127,7 +133,8 @@ def test_replay_forecast_lock_export(tmp_path, monkeypatch, no_network):
     assert json.loads((out / "teams" / f"{team}.json").read_text(encoding="utf-8"))["roster"]
     # exporting the same thing again gives the same hash (no needless redeploys)
     assert site.export(games, state, forecasts, store.read_jsonl("predictions.jsonl"), params,
-                       Availability(injuries=injuries, rosters=rosters), history, now + dt.timedelta(minutes=5), out_dir=out, box=box) == digest
+                       Availability(injuries=injuries, rosters=rosters), history, now + dt.timedelta(minutes=5), out_dir=out, box=box,
+                       schedule=[later]) == digest
 
 
 def test_record_unreplayed_marks_tonights_game_for_tomorrows_rest():

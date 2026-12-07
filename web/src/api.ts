@@ -122,7 +122,8 @@ export interface GameDetail extends GameSummary {
 export interface DaysIndex {
   season: number;
   today: string;
-  days: { date: string; games: number }[];
+  /** `games` is null for dates past the coming week: on the schedule, matchups not loaded yet */
+  days: { date: string; games: number | null }[];
 }
 
 export interface RatingRow {

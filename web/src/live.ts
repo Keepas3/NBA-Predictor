@@ -108,20 +108,69 @@ export interface BoxPlayer {
   stats: Record<string, string>;
 }
 
+/** The home team's chance to win after one play. `t`: seconds of game time played. */
+export interface WinPoint {
+  t: number;
+  home: number;
+  /** "Q2 5:12" */
+  label: string;
+}
+
+/** A team's best in one stat line. */
+export interface Leader {
+  stat: string;
+  id?: string;
+  name: string;
+  value: string;
+  /** "13/20 FG, 2/6 FT" */
+  line: string;
+}
+
 export interface LiveBox {
   state: LiveGame["state"];
   detail: string;
   linescores: { home: number[]; away: number[] };
+  winProb: WinPoint[];
+  /** periods played so far, at least 4 (they set the chart's quarter marks) */
+  periods: number;
+  leaders: { home: Leader[]; away: Leader[] };
   teams: { home: { abbr: string; stats: Record<string, string>; players: BoxPlayer[] }; away: { abbr: string; stats: Record<string, string>; players: BoxPlayer[] } };
 }
 
 interface SummaryJson {
   header?: { competitions?: { status?: EspnEvent["status"]; competitors?: { id: string; homeAway: string; linescores?: { displayValue?: string }[]; team?: { abbreviation?: string } }[] }[] };
+  winprobability?: { homeWinPercentage?: number; playId?: string }[];
+  plays?: { id?: string; period?: { number?: number }; clock?: { displayValue?: string } }[];
+  leaders?: {
+    team?: { id?: string };
+    leaders?: { name?: string; leaders?: { athlete?: { id?: string; displayName?: string }; mainStat?: { value?: string; label?: string }; summary?: string }[] }[];
+  }[];
   boxscore?: {
     teams?: { team?: { id?: string; abbreviation?: string }; statistics?: { name: string; label?: string; displayValue: string }[] }[];
     players?: { team?: { id?: string }; statistics?: { labels?: string[]; athletes?: { athlete?: { id?: string; displayName?: string }; starter?: boolean; didNotPlay?: boolean; stats?: string[] }[] }[] }[];
   };
 }
+
+/** Length of a period in seconds: 12 minutes, or 5 in overtime. */
+export function periodSeconds(period: number): number {
+  return period <= 4 ? 720 : 300;
+}
+
+/** Seconds of game time played at a point: `period` and the clock ("5:12", or "45.3" in the last minute)
+ * counting down in it. */
+export function elapsedSeconds(period: number, clock: string): number {
+  const [a, b] = clock.split(":");
+  const left = b === undefined ? Number(a) : Number(a) * 60 + Number(b);
+  let before = 0;
+  for (let i = 1; i < period; i++) before += periodSeconds(i);
+  return before + periodSeconds(period) - (Number.isFinite(left) ? left : 0);
+}
+
+export function periodName(period: number): string {
+  return period <= 4 ? `Q${period}` : `OT${period - 4}`;
+}
+
+const LEADER_STATS: Record<string, string> = { points: "PTS", rebounds: "REB", assists: "AST" };
 
 export function parseSummary(data: SummaryJson): LiveBox | null {
   const comp = data.header?.competitions?.[0];
@@ -143,6 +192,30 @@ export function parseSummary(data: SummaryJson): LiveBox | null {
     }));
     return { abbr: t?.team?.abbreviation ?? "", stats, players };
   };
+  // ESPN's win chance comes with a play id; the play says when it was
+  const plays = new Map((data.plays ?? []).map((p) => [p.id, p]));
+  let periods = 4;
+  const winProb: WinPoint[] = [];
+  for (const w of data.winprobability ?? []) {
+    const play = plays.get(w.playId);
+    const period = play?.period?.number;
+    if (typeof w.homeWinPercentage !== "number" || !play || !period) continue;
+    const clock = play.clock?.displayValue ?? "0:00";
+    periods = Math.max(periods, period);
+    winProb.push({ t: elapsedSeconds(period, clock), home: w.homeWinPercentage, label: `${periodName(period)} ${clock}` });
+  }
+  const leadersOf = (id?: string): Leader[] => {
+    const block = data.leaders?.find((x) => x.team?.id === id);
+    const out: Leader[] = [];
+    for (const cat of block?.leaders ?? []) {
+      const stat = LEADER_STATS[cat.name ?? ""];
+      const top = cat.leaders?.[0];
+      if (stat && top?.athlete?.displayName) {
+        out.push({ stat, id: top.athlete.id, name: top.athlete.displayName, value: top.mainStat?.value ?? "", line: top.summary ?? "" });
+      }
+    }
+    return out.sort((a, b) => ["PTS", "REB", "AST"].indexOf(a.stat) - ["PTS", "REB", "AST"].indexOf(b.stat));
+  };
   return {
     state: (comp.status?.type?.state ?? "pre") as LiveGame["state"],
     detail: comp.status?.type?.shortDetail ?? comp.status?.type?.detail ?? "",
@@ -150,6 +223,9 @@ export function parseSummary(data: SummaryJson): LiveBox | null {
       home: (home?.linescores ?? []).map((l) => Number(l.displayValue ?? 0)),
       away: (away?.linescores ?? []).map((l) => Number(l.displayValue ?? 0)),
     },
+    winProb,
+    periods,
+    leaders: { home: leadersOf(home?.id), away: leadersOf(away?.id) },
     teams: { home: teamBlock(home?.id), away: teamBlock(away?.id) },
   };
 }

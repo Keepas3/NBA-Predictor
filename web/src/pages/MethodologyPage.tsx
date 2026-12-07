@@ -84,7 +84,7 @@ export function MethodologyPage() {
             The layer settings were fitted on {bt.tune_seasons.join(", ")} and then tested once on {bt.holdout_season} ({bt.games} games). The model
             never saw that season while it was being built, and each game was predicted only from games played before it.
           </p>
-          <div className="card scroll-x">
+          <div className="section scroll-x">
             <table className="table compact">
               <thead><tr><th /><th className="num">Winners</th><th className="num">Brier</th><th className="num">Log loss</th><th className="num wide-only">Margin err.</th><th className="num wide-only">Total err.</th></tr></thead>
               <tbody>

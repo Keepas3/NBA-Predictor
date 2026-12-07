@@ -41,12 +41,28 @@ export function signed(x: number | null | undefined, digits = 1): string {
   return x > 0 ? `+${v}` : `−${v.slice(1)}`;
 }
 
-/** Spread in betting notation from the home team's predicted margin: "MIA −10.5" or "pick'em". */
+/** Spread in betting notation from the home team's predicted margin: "MIA -10.5" or "pick'em". */
 export function spreadLabel(home: string, away: string, margin: number): string {
   const rounded = Math.round(margin * 2) / 2;
   if (rounded === 0) return "Pick'em";
-  return rounded > 0 ? `${home} −${rounded.toFixed(1)}` : `${away} −${(-rounded).toFixed(1)}`;
+  return rounded > 0 ? `${home} -${rounded.toFixed(1)}` : `${away} -${(-rounded).toFixed(1)}`;
 }
+
+/** A spread in words: "Heat by 2 points" (`name` gives a team's name to use). */
+export function spreadWords(home: string, away: string, margin: number, name: (abbr: string) => string = (a) => a): string {
+  const r = Math.round(Math.abs(margin) * 2) / 2;
+  if (r === 0) return "Even: neither team favoured";
+  return `${name(margin > 0 ? home : away)} by ${r % 1 ? r.toFixed(1) : r} point${r === 1 ? "" : "s"}`;
+}
+
+/** A total in words: "about 239 points between them". */
+export function totalWords(total: number): string {
+  return `about ${Math.round(total)} points between them`;
+}
+
+/** What the spread and total columns mean, for their tips. */
+export const SPREAD_TIP = "The predicted winning margin, written like a betting line: the favourite gets the minus sign, so MIA -2.0 means Miami by about 2 points. Pick'em means too close to call.";
+export const TOTAL_TIP = "O/U is short for over/under: the predicted points both teams score together. If the final scores add up to more, the game went over; fewer, under.";
 
 /** Text color (near-black or white) readable on a team color. */
 export function inkOn(hex: string | null): string {
@@ -116,7 +132,41 @@ export function parseStreak(s: string | null | undefined): { won: boolean; n: nu
   return m && Number(m[2]) > 0 ? { won: m[1] === "W", n: Number(m[2]) } : null;
 }
 
+/** The Sunday a date's week starts on. */
+export function weekStart(date: string): string {
+  return shiftDate(date, -new Date(`${date}T12:00:00Z`).getUTCDay());
+}
+
+/** The first of the month `months` away from a date's month: ("2026-12-07", 1) -> "2027-01-01". */
+export function addMonths(date: string, months: number): string {
+  const d = new Date(`${date.slice(0, 7)}-01T12:00:00Z`);
+  d.setUTCMonth(d.getUTCMonth() + months);
+  return d.toISOString().slice(0, 10);
+}
+
+/** A month as calendar weeks, Sunday first; days of the next and previous months are null. */
+export function monthGrid(date: string): (string | null)[][] {
+  const first = `${date.slice(0, 7)}-01`;
+  const next = addMonths(first, 1);
+  const weeks: (string | null)[][] = [];
+  for (let start = weekStart(first); start < next; start = shiftDate(start, 7)) {
+    weeks.push(Array.from({ length: 7 }, (_, i) => {
+      const d = shiftDate(start, i);
+      return d >= first && d < next ? d : null;
+    }));
+  }
+  return weeks;
+}
+
 /** 2025 -> "2024-25" (a season is named by the year it ends) */
 export function seasonLabel(season: number): string {
   return `${season - 1}-${String(season).slice(2)}`;
+}
+
+/** How one side's points compare with the other's, as a class: green ahead, red behind, grey level.
+ * Forecasts are compared as shown, rounded to whole points. */
+export function ptsClass(mine: number | null | undefined, other: number | null | undefined): string {
+  if (mine == null || other == null || Number.isNaN(mine) || Number.isNaN(other)) return "";
+  const a = Math.round(mine), b = Math.round(other);
+  return a > b ? "pts-win" : a < b ? "pts-lose" : "pts-tie";
 }

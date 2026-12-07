@@ -146,7 +146,7 @@ function PointsChart({ log, avg }: { log: LogGame[]; avg: number }) {
   const data = [...log].reverse().map((g) => ({ ...g, label: shortDate(g.date) }));
   const ticks = niceTicks(0, Math.max(...data.map((g) => g.pts ?? 0), avg, 10));
   return (
-    <div className="card">
+    <div className="section">
       <h2>Points by game</h2>
       <div className="chart" style={{ height: 210 }}>
         <ResponsiveContainer>
@@ -192,7 +192,7 @@ function GameLog({ log, season }: { log: LogGame[]; season?: number }) {
   const shown = all ? log : log.slice(0, LOG_PAGE);
   const stat = ["pts", "reb", "ast", "stl", "blk", "tov"] as const;
   return (
-    <div className="card">
+    <div className="section">
       <h2>Game log</h2>
       <div className="scroll-x">
         <table className="table compact log-table">
@@ -274,7 +274,7 @@ function Seasons({ p }: { p: PlayerFile }) {
   if (total) rows.push({ key: "all", label: "All", teams: [], a: total, total: true });
   const avg = ["min", "pts", "reb", "ast", "stl", "blk", "tov"] as const;
   return (
-    <div className="card">
+    <div className="section">
       <div className="section-head">
         <h2>Season by season</h2>
         {hasPlayoffs && (

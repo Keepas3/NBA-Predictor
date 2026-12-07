@@ -11,9 +11,9 @@ export function Breakdown({ steps, home, away, margin }: { steps: Step[]; home: 
   const scale = Math.max(4, ...rows.map((r) => Math.abs(r.margin)));
   return (
     <div className="breakdown" role="table" aria-label="How the predicted margin is built">
-      <div className="breakdown-axis muted small" aria-hidden>
-        <span>← <span className="wide-only">favours </span><TeamMark abbr={away} size={16} /></span>
-        <span><span className="wide-only">favours </span><TeamMark abbr={home} size={16} /> →</span>
+      <div className="breakdown-axis muted small">
+        <span>← <span className="wide-only">favours </span><TeamMark abbr={away} size={16} link /></span>
+        <span><span className="wide-only">favours </span><TeamMark abbr={home} size={16} link /> →</span>
       </div>
       {rows.map((r, i) => {
         const total = i === rows.length - 1;

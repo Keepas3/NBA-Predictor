@@ -1,68 +1,13 @@
 import { useMemo } from "react";
-import type { ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import type { PlayerRow } from "../api";
 import { usePastPlayers, usePlayers, usePlayoffPlayers } from "../api";
 import { SeasonSelect, useSeasonParam } from "../components/seasons";
-import { ColTip, Failed, Loading, StatusPill, TeamMark, useTeams } from "../components/bits";
-import { foldName, pct1 } from "../components/players";
-import { num, signed } from "../format";
-
-type Key = "name" | "gp" | "min" | "pts" | "reb" | "ast" | "stl" | "blk" | "tov" | "fg_pct" | "tp_pct" | "ft_pct" | "pm" | "impact";
-
-interface Col {
-  key: Exclude<Key, "name">;
-  label: string;
-  tip: ReactNode;
-  show: (p: PlayerRow) => string;
-  /** hidden on phones */
-  wide?: boolean;
-}
-
-const per = (k: keyof PlayerRow) => (p: PlayerRow) => (p.gp ? num(p[k] as number | undefined) : "–");
-
-const COLS: Col[] = [
-  { key: "gp", label: "GP", tip: "Games played: games he got on the floor (not ones he sat out).", show: (p) => String(p.gp) },
-  { key: "min", label: "MIN", tip: "Minutes per game.", show: per("min") },
-  { key: "pts", label: "PTS", tip: "Points per game.", show: per("pts") },
-  { key: "reb", label: "REB", tip: "Rebounds per game, offensive plus defensive.", show: per("reb") },
-  { key: "ast", label: "AST", tip: "Assists per game.", show: per("ast") },
-  { key: "stl", label: "STL", tip: "Steals per game.", show: per("stl") },
-  { key: "blk", label: "BLK", tip: "Blocks per game.", show: per("blk") },
-  { key: "tov", label: "TOV", tip: "Turnovers per game.", show: per("tov") },
-  { key: "fg_pct", label: "FG%", tip: "Field-goal percentage: shots made out of shots taken, threes included.", show: (p) => pct1(p.fg_pct) },
-  { key: "tp_pct", label: "3P%", tip: "Three-point percentage.", show: (p) => pct1(p.tp_pct) },
-  { key: "ft_pct", label: "FT%", tip: "Free-throw percentage.", show: (p) => pct1(p.ft_pct) },
-  {
-    key: "pm",
-    label: "+/-",
-    tip: "Plus-minus per game: his team's points minus the opponent's while he was on the floor.",
-    show: (p) => (p.gp ? signed(p.pm) : "–"),
-  },
-  {
-    key: "impact",
-    label: "Impact",
-    tip: (
-      <>
-        The model's value of him: <b>points of margin per game</b> he adds over an average player in his minutes.
-        Roughly what his absence takes off his team's forecast.
-      </>
-    ),
-    show: (p) => (p.impact === null ? "–" : signed(p.impact)),
-  },
-];
+import { asConference, ColTip, ConferenceSwitch, Failed, Loading, StatusPill, TeamMark, useTeams } from "../components/bits";
+import { COLS, foldName, PLAYOFF_GAMES, QUALIFY, type StatKey as Key } from "../components/players";
 
 const MIN_GAMES = [0, 5, 10, 15];
 
-/** To rank on a shooting percentage a player needs this many attempts a game, in at least half as many
- * games as anyone has played (one 1-for-1 night isn't 100% shooting); in the playoffs, at least
- * PLAYOFF_GAMES games (a first-round exit plays only four or five). */
-const PLAYOFF_GAMES = 4;
-const QUALIFY: Partial<Record<Key, { per: keyof PlayerRow; min: number; what: string }>> = {
-  fg_pct: { per: "fga", min: 5, what: "5 shots" },
-  tp_pct: { per: "tpa", min: 2, what: "2 three-point attempts" },
-  ft_pct: { per: "fta", min: 2, what: "2 free throws" },
-};
 const PAGE = 50;
 
 export function PlayersPage() {
@@ -80,6 +25,7 @@ export function PlayersPage() {
   const teams = useTeams();
   const q = params.get("q") ?? "";
   const team = params.get("team") ?? "";
+  const conf = asConference(params.get("conf"));
   const minGames = Number(params.get("min") ?? 0) || 0;
   const sort = (params.get("sort") ?? "pts") as Key;
   const asc = params.get("dir") === "asc";
@@ -102,8 +48,14 @@ export function PlayersPage() {
   const { rows, ranked } = useMemo(() => {
     const needle = foldName(q);
     const everyone = players.data?.players ?? [];
+    // a player traded during the season counts for every team (and so conference) he played for
+    const inConf = (p: PlayerRow) => !conf || [p.team, ...(p.teams ?? [])].some((a) => !!a && teams[a]?.conference === conf);
     const list = everyone.filter(
-      (p) => (!team || p.team === team || !!p.teams?.includes(team)) && p.gp >= minGames && (!needle || foldName(p.name ?? "").includes(needle)),
+      (p) =>
+        (!team || p.team === team || !!p.teams?.includes(team)) &&
+        inConf(p) &&
+        p.gp >= minGames &&
+        (!needle || foldName(p.name ?? "").includes(needle)),
     );
     const maxGp = Math.max(0, ...everyone.map((p) => p.gp));
     const minGp = playoffs ? Math.min(PLAYOFF_GAMES, maxGp) : maxGp / 2;
@@ -119,12 +71,12 @@ export function PlayersPage() {
       return (asc ? va - vb : vb - va) || (b.pts ?? 0) - (a.pts ?? 0);
     });
     return { rows: sorted, ranked };
-  }, [players.data, q, team, minGames, sort, asc, qualify, playoffs]);
+  }, [players.data, q, team, conf, teams, minGames, sort, asc, qualify, playoffs]);
 
   if (players.isLoading || (!players.data && !players.error)) return <Loading what="Loading players" />;
   if (players.error || !players.data) return <Failed error={players.error} />;
   const shown = all || q || team ? rows : rows.slice(0, PAGE);
-  const teamList = Object.values(teams).sort((a, b) => a.name.localeCompare(b.name));
+  const teamList = Object.values(teams).filter((t) => !conf || t.conference === conf).sort((a, b) => a.name.localeCompare(b.name));
   const arrow = (key: Key) => (key === sort ? <span className="sort-arrow" aria-hidden>{asc ? "▲" : "▼"}</span> : null);
   const ariaSort = (key: Key) => (key === sort ? (asc ? "ascending" : "descending") : undefined);
 
@@ -153,8 +105,13 @@ export function PlayersPage() {
           value={q}
           onChange={(e) => set({ q: e.target.value })}
         />
+        <ConferenceSwitch
+          value={conf}
+          // a team from the other conference no longer fits: drop it
+          onChange={(c) => set({ conf: c || null, team: team && c && teams[team]?.conference !== c ? null : team || null })}
+        />
         <select aria-label="Team" value={team} onChange={(e) => set({ team: e.target.value })}>
-          <option value="">All teams</option>
+          <option value="">{conf ? `All ${conf} teams` : "All teams"}</option>
           {teamList.map((t) => <option key={t.abbr} value={t.abbr}>{t.name}</option>)}
         </select>
         <select aria-label="Minimum games played" value={minGames} onChange={(e) => set({ min: e.target.value === "0" ? null : e.target.value })}>
@@ -167,7 +124,7 @@ export function PlayersPage() {
           {playoffs ? `${PLAYOFF_GAMES} playoff games` : "half as many games as the leaders have played"}. Everyone else follows, unranked.
         </p>
       )}
-      <div className="card flush">
+      <div className="section">
         <div className="scroll-x">
           <table className="table compact players-table">
             <thead>

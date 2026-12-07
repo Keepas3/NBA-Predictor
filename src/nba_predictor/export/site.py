@@ -106,7 +106,10 @@ def export(
     out_dir: Path | None = None,
     box: pd.DataFrame | None = None,
     past_standings: dict[int, list[dict]] | None = None,
+    schedule: list[dt.date] | None = None,
 ) -> str:
+    """`schedule`: every game date of the current season (ESPN's calendar). Dates past the coming week go in
+    days/index.json with `games: null`, so the site's calendar can show the rest of the season."""
     """Write every file; returns a hash of the content (ignoring generated_at)."""
     out_dir = out_dir or config.SITE_DATA_DIR
     tmp = out_dir.with_name(out_dir.name + ".tmp")
@@ -166,6 +169,9 @@ def export(
         rows = [game_summary(g) for g in day_games.sort_values(["tip_utc", "game_id"]).itertuples(index=False)]
         _write(tmp, f"days/{date_str}.json", {"date": date_str, "games": rows})
         day_index.append({"date": date_str, "games": len(rows)})
+    # the rest of the season: game dates only, matchups come with the weekly window
+    later = sorted({d.isoformat() for d in schedule or []} - {d["date"] for d in day_index})
+    day_index += [{"date": d, "games": None} for d in later if d > window_end]
     _write(tmp, "days/index.json", {"season": season, "today": today.isoformat(), "days": day_index})
 
     # games (detail): upcoming with forecasts, and anything locked this season

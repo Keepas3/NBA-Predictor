@@ -132,17 +132,19 @@ export function TeamName({ abbr }: { abbr: string }) {
 
 /** Two-sided bar: away share on the left, home share on the right. Only the favourite
  * wears its team colour (two teams' colours often clash); the other side is neutral. */
-export function WinBar({ pHome, away, home }: { pHome: number; away: string; home: string }) {
+/** `link`: each side names its team and opens the team's page (not inside a card, which is one big link). */
+export function WinBar({ pHome, away, home, link = false }: { pHome: number; away: string; home: string; link?: boolean }) {
   const teams = useTeams();
   const fav = pHome >= 0.5 ? home : away;
   const favColor = teams[fav]?.color ? `#${teams[fav].color}` : "var(--series-1)";
   const awayColor = fav === away ? favColor : "var(--neutral-bar)";
   const homeColor = fav === home ? favColor : "var(--neutral-bar)";
+  const mark = (abbr: string) => (link ? <TeamMark abbr={abbr} size={20} label="short" link /> : <TeamLogo abbr={abbr} size={16} />);
   return (
-    <div className="winbar" role="img" aria-label={`${away} ${pct(1 - pHome)}, ${home} ${pct(pHome)}`}>
+    <div className={`winbar ${link ? "winbar-linked" : ""}`} role={link ? undefined : "img"} aria-label={link ? undefined : `${away} ${pct(1 - pHome)}, ${home} ${pct(pHome)}`}>
       <div className="winbar-labels">
-        <span className={pHome < 0.5 ? "fav" : ""}><TeamLogo abbr={away} size={16} /> {pct(1 - pHome)}</span>
-        <span className={pHome >= 0.5 ? "fav" : ""}>{pct(pHome)} <TeamLogo abbr={home} size={16} /></span>
+        <span className={pHome < 0.5 ? "fav" : ""}>{mark(away)} {pct(1 - pHome)}</span>
+        <span className={pHome >= 0.5 ? "fav" : ""}>{pct(pHome)} {mark(home)}</span>
       </div>
       <div className="winbar-track">
         <div style={{ width: `${(1 - pHome) * 100}%`, background: awayColor }} />
@@ -189,6 +191,32 @@ export function StatusPill({ status }: { status: string | null }) {
   return (
     <span className={`status status-${cls}`}>
       <span aria-hidden>{icon}</span> {status}
+    </span>
+  );
+}
+
+/** A conference to filter by: "" (both), "East" or "West", as teams.json spells them. */
+export type Conference = "" | "East" | "West";
+export const asConference = (v: string | null): Conference => (v === "East" || v === "West" ? v : "");
+
+/** All conferences / Eastern / Western, as a dropdown like the other filters. */
+export function ConferenceSwitch({ value, onChange }: { value: Conference; onChange: (c: Conference) => void }) {
+  return (
+    <select aria-label="Conference" value={value} onChange={(e) => onChange(asConference(e.target.value))}>
+      <option value="">Both conferences</option>
+      <option value="East">Eastern Conference</option>
+      <option value="West">Western Conference</option>
+    </select>
+  );
+}
+
+/** A win-loss record ("18-6", or wins and losses apart), wins in green and losses in red. */
+export function WinLoss({ record, wins, losses }: { record?: string | null; wins?: string | number; losses?: string | number }) {
+  const [w, l] = record ? record.split("-") : [wins, losses];
+  if (w === undefined || l === undefined) return <>{record ?? ""}</>;
+  return (
+    <span className="record" aria-label={`${w} wins, ${l} losses`}>
+      <span className="rec-w">{w}</span><span className="rec-sep">-</span><span className="rec-l">{l}</span>
     </span>
   );
 }
