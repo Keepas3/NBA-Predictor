@@ -4,7 +4,7 @@ import type { Forecast, GameDetail, Lock } from "../api";
 import { NotFound, useGame, usePastGames, useSeasons } from "../api";
 import { finalLabel, gameTypeLabel } from "../components/seasons";
 import { Breakdown, TeamAvailability } from "../components/Breakdown";
-import { ColTip, Failed, GradeMark, LockBadge, Loading, TeamLogo, TeamMark, useTeams, WinBar, WinLoss } from "../components/bits";
+import { ColTip, Failed, GameLinksOut, GradeMark, LockBadge, Loading, TeamLogo, TeamMark, useTeams, WinBar, WinLoss } from "../components/bits";
 import { dateTime, longDate, num, pct, ptsClass, signed, SPREAD_TIP, spreadLabel, spreadWords, tipTime, TOTAL_TIP, totalWords } from "../format";
 import { mergeLive, useLiveBox, useLiveScoreboard } from "../live";
 import { PlayerLink } from "../components/players";
@@ -48,6 +48,7 @@ function PastGame({ id, season }: { id: string; season: number }) {
           <div className="muted">{finalLabel(g.ot)} · {longDate(g.date)}</div>
           <div className="muted small">{label} {gameTypeLabel(g.type) ?? "regular season"}</div>
           {g.note && <div className="note">{g.note}</div>}
+          <GameLinksOut away={g.away} home={g.home} date={g.date} finished />
         </div>
         {team("home")}
       </header>
@@ -140,6 +141,7 @@ function CurrentGame({ id }: { id: string }) {
             {g.state === "pre" ? `${tipTime(g.tip)} · ${longDate(g.date)}` : g.detail}
           </div>
           <div className="muted small">{g.neutral ? "Neutral site" : "at"} {g.venue ?? ""}</div>
+          <GameLinksOut away={g.away} home={g.home} date={g.date} finished={g.state === "post" && !g.postponed} />
           {g.note && <div className="note">{g.note}</div>}
           {g.postponed && <div className="small">Postponed. A locked forecast stays on record but is not graded.</div>}
           {shown && (

@@ -490,3 +490,35 @@ td.strong { font-weight: 600; }
 .rec-l { color: var(--pts-lose); }
 .record { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rec-sep { color: var(--text-secondary); margin: 0 0.1em; }
+
+/* finished games: a YouTube search for the highlights */
+.highlights-link { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; color: var(--text-secondary); text-decoration: none; white-space: nowrap; }
+.highlights-link:hover { color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
+.highlights-icon { font-size: 0.65rem; color: #ff3b30; }
+.links-out { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.google-icon { font-weight: 700; font-size: 0.8rem; color: #4285f4; }
+
+/* home: NBA news from ESPN */
+.news { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 0.8rem 1.8rem; align-items: start; }
+.news a { color: inherit; text-decoration: none; }
+.news-lead > img { width: 100%; aspect-ratio: 16 / 9; max-height: 15rem; object-fit: cover; border-radius: 10px; display: block; background: var(--surface-1); }
+.news-lead h3 { font-size: 1.15rem; line-height: 1.3; margin: 0.6rem 0 0.3rem; }
+.news-lead p { margin: 0 0 0.4rem; font-size: 0.9rem; line-height: 1.45; }
+.news-lead:hover h3, .news-row:hover .news-headline { text-decoration: underline; text-underline-offset: 3px; }
+.news-list { list-style: none; margin: 0; padding: 0; }
+.news-list li + li { border-top: 1px solid var(--border); }
+.news-row { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.8rem; align-items: start; padding: 0.55rem 0; }
+.news-row > img, .news-thumb-gap { width: 6.5rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; background: var(--surface-1); display: block; }
+.news-row-text { display: flex; flex-direction: column; gap: 0.25rem; }
+.news-headline { font-weight: 600; line-height: 1.3; font-size: 0.92rem; }
+.news-meta { display: inline-flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+.news-plus { font-size: 0.7rem; font-weight: 700; color: #d00; border: 1px solid currentColor; border-radius: 4px; padding: 0 0.25rem; }
+.link-btn { font: inherit; background: none; border: 0; padding: 0.3rem 0; color: var(--text-secondary); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.link-btn:hover { color: var(--text-primary); }
+@media (max-width: 640px) {
+  .news { grid-template-columns: 1fr; }
+  .news-row { grid-template-columns: 5.5rem minmax(0, 1fr); }
+  .news-row > img, .news-thumb-gap { width: 5.5rem; }
+  .news-lead > img { max-height: 11rem; }
+  .news-lead p { display: none; }
+}

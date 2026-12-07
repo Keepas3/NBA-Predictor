@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import type { GameSummary } from "../api";
 import { dayLabel, etDate, num, ptsClass, spreadLabel, spreadWords, tipTime, totalWords } from "../format";
-import { GradeMark, LockBadge, TeamLogo, TeamName, useTeams, WinBar } from "./bits";
+import { GradeMark, HighlightsLink, LockBadge, TeamLogo, TeamName, useTeams, WinBar } from "./bits";
 
 /** The tile opens the game; its team names and logos open the teams' pages. `season`: a finished season's game, whose page is the box score. `dated`: the header names the day as well
  * as the tip-off time ("Thu, Dec 3 · 7:30 PM · Final"), for lists that span several days. */
@@ -24,6 +24,7 @@ export function GameCard({ g, season, dated = false }: { g: GameSummary; season?
         <span className={g.state === "in" ? "live-dot" : "muted"}>{when}</span>
         <span className="head-right">
           {g.note && <span className="note">{g.note}</span>}
+          {g.state === "post" && !g.postponed && <HighlightsLink away={g.away} home={g.home} date={g.date} compact className="card-team-link" />}
           <LockBadge lock={g.lock} />
         </span>
       </header>

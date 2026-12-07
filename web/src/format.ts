@@ -170,3 +170,29 @@ export function ptsClass(mine: number | null | undefined, other: number | null |
   const a = Math.round(mine), b = Math.round(other);
   return a > b ? "pts-win" : a < b ? "pts-lose" : "pts-tie";
 }
+
+/** A Google search for one game ("Heat vs Pacers December 7, 2026"): Google answers it with its own game
+ * card (score, box score, news), before, during and after the game. */
+export function googleGameUrl(away: string, home: string, date: string): string {
+  return `https://www.google.com/search?q=${encodeURIComponent(`${away} vs ${home} ${longDay(date)}`)}`;
+}
+
+const longDay = (date: string) =>
+  new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+
+/** A YouTube search for a finished game's highlights, worded like the NBA's own video titles:
+ * "Heat at Pacers full game highlights December 7, 2026". */
+export function highlightsUrl(away: string, home: string, date: string): string {
+  return `https://www.youtube.com/results?search_query=${encodeURIComponent(`${away} at ${home} full game highlights ${longDay(date)}`)}`;
+}
+
+/** "just now", "12 min ago", "3h ago", "2d ago", then the date. */
+export function timeAgo(iso: string, now = Date.now()): string {
+  const mins = Math.round((now - Date.parse(iso)) / 60_000);
+  if (Number.isNaN(mins)) return "";
+  if (mins < 1) return "just now";
+  if (mins < 60) return `${mins} min ago`;
+  if (mins < 24 * 60) return `${Math.floor(mins / 60)}h ago`;
+  if (mins < 7 * 24 * 60) return `${Math.floor(mins / (24 * 60))}d ago`;
+  return new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+}

@@ -3,7 +3,7 @@ import type { KeyboardEvent, ReactNode, SyntheticEvent } from "react";
 import { Link } from "react-router";
 import type { TeamInfo } from "../api";
 import { useMeta } from "../api";
-import { inkOn, pct } from "../format";
+import { googleGameUrl, highlightsUrl, inkOn, pct } from "../format";
 
 export function useTeams(): Record<string, TeamInfo> {
   const meta = useMeta();
@@ -219,4 +219,64 @@ export function WinLoss({ record, wins, losses }: { record?: string | null; wins
       <span className="rec-w">{w}</span><span className="rec-sep">-</span><span className="rec-l">{l}</span>
     </span>
   );
+}
+
+/** "▶ Highlights": a YouTube search for a finished game's highlights, opened in a new tab.
+ * `compact`: just the icon and a short word, for tiles and tables. */
+export function HighlightsLink({ away, home, date, compact = false, className = "" }: { away: string; home: string; date: string; compact?: boolean; className?: string }) {
+  const teams = useTeams();
+  const name = (abbr: string) => teams[abbr]?.short ?? abbr;
+  return (
+    <a
+      href={highlightsUrl(name(away), name(home), date)}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`highlights-link ${className}`}
+      title={`Search YouTube for ${name(away)} at ${name(home)} highlights`}
+    >
+      <span className="highlights-icon" aria-hidden>▶</span>
+      {compact ? "Highlights" : "Watch highlights on YouTube"}
+    </a>
+  );
+}
+
+/** "More on Google": a Google search for the game, whose answer is Google's own game card
+ * (score, stats, news), opened in a new tab. */
+export function GoogleLink({ away, home, date }: { away: string; home: string; date: string }) {
+  const teams = useTeams();
+  const name = (abbr: string) => teams[abbr]?.short ?? abbr;
+  return (
+    <a
+      href={googleGameUrl(name(away), name(home), date)}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="highlights-link"
+      title={`Search Google for ${name(away)} vs ${name(home)}`}
+    >
+      <span className="google-icon" aria-hidden>G</span>
+      More on Google
+    </a>
+  );
+}
+
+/** The ways out to other sites for a game: Google always, YouTube highlights once it's over. */
+export function GameLinksOut({ away, home, date, finished }: { away: string; home: string; date: string; finished: boolean }) {
+  return (
+    <div className="links-out">
+      <GoogleLink away={away} home={home} date={date} />
+      {finished && <HighlightsLink away={away} home={home} date={date} />}
+    </div>
+  );
+}
+
+/** A section that folds away, remembered on this device under `key`; open unless folded before. */
+export function useFold(key: string): [boolean, () => void] {
+  const [open, setOpen] = useState(() => localStorage.getItem(key) !== "0");
+  return [
+    open,
+    () => {
+      localStorage.setItem(key, open ? "0" : "1");
+      setOpen(!open);
+    },
+  ];
 }

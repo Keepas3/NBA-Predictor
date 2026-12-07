@@ -4,7 +4,8 @@ import type { FormGame, GameSummary, NextGame, StandingRow } from "../api";
 import { NotFound, useDay, useDaysIndex, useMeta, usePastStandings, useStandings } from "../api";
 import { Calendar, dayHref, ViewSwitch, type CalendarView } from "../components/Calendar";
 import { pastGameLink, SeasonSelect, useSeasonParam } from "../components/seasons";
-import { ColTip, Failed, GradeMark, LockBadge, Loading, TeamLogo, TeamMark, TeamName, WinLoss } from "../components/bits";
+import { NewsSection } from "../components/News";
+import { ColTip, Failed, GradeMark, HighlightsLink, LockBadge, Loading, useFold, TeamLogo, TeamMark, TeamName, WinLoss } from "../components/bits";
 import { dayLabel, etDate, longDate, minus, num, parseStreak, pct, ptsClass, shortDate, SPREAD_TIP, spreadLabel, TOTAL_TIP, tipTime, weekdayOrDate, winPct } from "../format";
 import { mergeLive, useLiveScoreboard } from "../live";
 
@@ -18,6 +19,7 @@ export function HomePage() {
   return (
     <section className="home">
       <h1>NBA {meta.data?.season_label ?? ""}</h1>
+      <NewsSection />
       <UpcomingGames />
       <Standings />
     </section>
@@ -42,11 +44,7 @@ function UpcomingGames() {
   const loaded = selected !== null && typeof count.get(selected) === "number";
   const day = useDay(loaded ? selected : null);
   // shown or folded away (remembered on this device); folded, nothing polls for live scores
-  const [open, setOpen] = useState(() => localStorage.getItem("games-open") !== "0");
-  const toggle = () => {
-    localStorage.setItem("games-open", open ? "0" : "1");
-    setOpen(!open);
-  };
+  const [open, toggle] = useFold("games-open");
   const live = useLiveScoreboard(open && loaded ? selected : null, day.data?.games);
   const order = { in: 0, pre: 1, post: 2 } as const;
   const games = (day.data?.games ?? [])
@@ -222,7 +220,10 @@ function GameRow({ g, showScore }: { g: GameSummary; showScore: boolean }) {
       </td>
       <td className="num wide-only">{f ? spreadLabel(g.home, g.away, f.margin) : "–"}</td>
       <td className="num wide-only">{f ? num(f.total, 1) : "–"}</td>
-      <td className="wide-only nowrap">{g.grade ? <GradeMark correct={g.grade.correct} /> : <LockBadge lock={g.lock} />}</td>
+      <td className="wide-only nowrap">
+        {g.grade ? <GradeMark correct={g.grade.correct} /> : <LockBadge lock={g.lock} />}
+        {g.state === "post" && !g.postponed && <> <HighlightsLink away={g.away} home={g.home} date={g.date} compact /></>}
+      </td>
     </tr>
   );
 }

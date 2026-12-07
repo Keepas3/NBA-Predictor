@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { expandLog, foldName, pct1, positionName } from "./components/players";
-import { addMonths, monthGrid, ptsClass, seasonLabel, weekStart } from "./format";
+import { addMonths, googleGameUrl, highlightsUrl, monthGrid, ptsClass, seasonLabel, weekStart } from "./format";
 
 describe("player helpers", () => {
   it("matches names across accents, case and punctuation", () => {
@@ -75,5 +75,21 @@ describe("ptsClass", () => {
   it("leaves missing scores uncoloured", () => {
     expect(ptsClass(null, 100)).toBe("");
     expect(ptsClass(100, undefined)).toBe("");
+  });
+});
+
+describe("highlightsUrl", () => {
+  it("searches YouTube the way the NBA titles its videos", () => {
+    const url = new URL(highlightsUrl("Heat", "Pacers", "2026-12-07"));
+    expect(url.origin + url.pathname).toBe("https://www.youtube.com/results");
+    expect(url.searchParams.get("search_query")).toBe("Heat at Pacers full game highlights December 7, 2026");
+  });
+});
+
+describe("googleGameUrl", () => {
+  it("asks Google for the game on its date", () => {
+    const url = new URL(googleGameUrl("Heat", "Pacers", "2026-12-07"));
+    expect(url.origin + url.pathname).toBe("https://www.google.com/search");
+    expect(url.searchParams.get("q")).toBe("Heat vs Pacers December 7, 2026");
   });
 });
