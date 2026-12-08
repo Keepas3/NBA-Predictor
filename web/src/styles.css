@@ -522,3 +522,13 @@ td.strong { font-weight: 600; }
   .news-lead > img { max-height: 11rem; }
   .news-lead p { display: none; }
 }
+
+/* the sport switcher: right of the nav on wide screens, beside the brand on phones */
+.sport-switch { margin-left: auto; display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 999px; padding: 2px; font-size: 0.82rem; white-space: nowrap; }
+.sport-switch a, .sport-switch span { padding: 0.18rem 0.6rem; border-radius: 999px; text-decoration: none; color: var(--text-secondary); }
+.sport-switch a:hover { color: var(--text-primary); background: var(--surface-0); }
+.sport-switch .active { color: var(--text-primary); background: var(--surface-0); font-weight: 600; }
+@media (max-width: 640px) {
+  .sport-switch { order: 1; }
+  .topbar-inner > .nav { order: 2; flex-basis: 100%; }
+}
