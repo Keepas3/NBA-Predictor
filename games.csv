@@ -6968,7 +6968,7 @@ game_id,season,season_type,date,tip_utc,state,completed,status_detail,home_id,aw
 401937105,2027,2,2026-12-07,2026-12-08T01:00:00+00:00,post,True,Final,4,17,91.0,118.0,4.0,False,United Center,Chicago,,33.0,81.0,14.0,36.0,11.0,12.0,9.0,23.0,25.0,9.0,4.0,18.0,23.0,39.0,82.0,17.0,38.0,23.0,25.0,11.0,36.0,25.0,11.0,2.0,18.0,15.0,True
 401937106,2027,2,2026-12-07,2026-12-08T01:00:00+00:00,post,True,Final,3,9,119.0,120.0,4.0,False,Smoothie King Center,New Orleans,,39.0,88.0,16.0,39.0,25.0,31.0,5.0,34.0,21.0,10.0,7.0,10.0,30.0,40.0,98.0,14.0,35.0,26.0,37.0,21.0,42.0,26.0,5.0,5.0,15.0,23.0,True
 401937079,2027,2,2026-12-08,2026-12-09T00:00:00+00:00,post,True,Final,1,2,97.0,111.0,4.0,False,State Farm Arena,Atlanta,NBA Cup - Semifinals,32.0,88.0,13.0,47.0,20.0,22.0,14.0,32.0,25.0,4.0,1.0,17.0,19.0,38.0,82.0,16.0,41.0,19.0,25.0,7.0,37.0,22.0,12.0,4.0,14.0,22.0,True
-401937080,2027,2,2026-12-08,2026-12-09T02:30:00+00:00,pre,False,12/8 - 9:30 PM EST,29,24,,,,False,FedExForum,Memphis,NBA Cup - Semifinals,,,,,,,,,,,,,,,,,,,,,,,,,,,False
+401937080,2027,2,2026-12-08,2026-12-09T02:30:00+00:00,in,False,3:12 - 4th,29,24,89.0,106.0,,False,FedExForum,Memphis,NBA Cup - Semifinals,,,,,,,,,,,,,,,,,,,,,,,,,,,False
 401937107,2027,2,2026-12-10,2026-12-11T00:00:00+00:00,pre,False,12/10 - 7:00 PM EST,30,18,,,,False,Spectrum Center,Charlotte,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
 401937108,2027,2,2026-12-10,2026-12-11T00:00:00+00:00,pre,False,12/10 - 7:00 PM EST,19,4,,,,False,Kia Center,Orlando,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
 401937109,2027,2,2026-12-10,2026-12-11T00:00:00+00:00,pre,False,12/10 - 7:00 PM EST,27,11,,,,False,Capital One Arena,Washington,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
@@ -7009,3 +7009,16 @@ game_id,season,season_type,date,tip_utc,state,completed,status_detail,home_id,aw
 401910114,2027,2,2026-12-14,2026-12-15T03:00:00+00:00,pre,False,12/14 - 10:00 PM EST,13,3,,,,False,crypto.com Arena,Los Angeles,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
 401910115,2027,2,2026-12-15,2026-12-16T01:00:00+00:00,pre,False,12/15 - 8:00 PM EST,5,24,,,,False,Rocket Arena,Cleveland,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
 401910116,2027,2,2026-12-15,2026-12-16T04:00:00+00:00,pre,False,12/15 - 11:00 PM EST,22,7,,,,False,Moda Center,Portland,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
+401910117,2027,2,2026-12-16,2026-12-17T00:00:00+00:00,pre,False,12/16 - 7:00 PM EST,2,27,,,,False,TD Garden,Boston,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
+401910118,2027,2,2026-12-16,2026-12-17T00:00:00+00:00,pre,False,12/16 - 7:00 PM EST,30,12,,,,False,Spectrum Center,Charlotte,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
+401910119,2027,2,2026-12-16,2026-12-17T00:00:00+00:00,pre,False,12/16 - 7:00 PM EST,8,21,,,,False,Little Caesars Arena,Detroit,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
+401910120,2027,2,2026-12-16,2026-12-17T00:00:00+00:00,pre,False,12/16 - 7:00 PM EST,11,9,,,,False,Gainbridge Fieldhouse,Indianapolis,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
+401910121,2027,2,2026-12-16,2026-12-17T00:00:00+00:00,pre,False,12/16 - 7:00 PM EST,19,5,,,,False,Kia Center,Orlando,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
+401910122,2027,2,2026-12-16,2026-12-17T00:30:00+00:00,pre,False,12/16 - 7:30 PM EST,17,6,,,,False,Barclays Center,Brooklyn,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
+401910123,2027,2,2026-12-16,2026-12-17T00:30:00+00:00,pre,False,12/16 - 7:30 PM EST,28,24,,,,False,Scotiabank Arena,Toronto,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
+401910124,2027,2,2026-12-16,2026-12-17T01:00:00+00:00,pre,False,12/16 - 8:00 PM EST,4,26,,,,False,United Center,Chicago,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
+401910125,2027,2,2026-12-16,2026-12-17T01:00:00+00:00,pre,False,12/16 - 8:00 PM EST,29,14,,,,False,FedExForum,Memphis,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
+401910126,2027,2,2026-12-16,2026-12-17T01:00:00+00:00,pre,False,12/16 - 8:00 PM EST,3,18,,,,False,Smoothie King Center,New Orleans,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
+401910127,2027,2,2026-12-16,2026-12-17T01:00:00+00:00,pre,False,12/16 - 8:00 PM EST,25,23,,,,False,Paycom Center,Oklahoma City,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
+401910128,2027,2,2026-12-16,2026-12-17T01:30:00+00:00,pre,False,12/16 - 8:30 PM EST,10,15,,,,False,Toyota Center (Houston),Houston,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
+401910129,2027,2,2026-12-16,2026-12-17T02:30:00+00:00,pre,False,12/16 - 9:30 PM EST,16,13,,,,False,Target Center,Minneapolis,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
