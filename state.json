@@ -1,82 +1,82 @@
 {
  "awaiting_results": [],
- "export_hash": "3afbaf178be59c4c",
- "last_run": "2026-12-09T16:42:29+00:00",
+ "export_hash": "8ec03c8c84b55bef",
+ "last_run": "2026-12-10T06:53:30+00:00",
  "upcoming": [
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401937107",
    "tip": "2026-12-11T00:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401937108",
    "tip": "2026-12-11T00:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401937109",
    "tip": "2026-12-11T00:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401938680",
    "tip": "2026-12-11T00:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401937110",
    "tip": "2026-12-11T00:30:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401937111",
    "tip": "2026-12-11T00:30:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401937112",
    "tip": "2026-12-11T01:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401938765",
    "tip": "2026-12-11T01:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401937113",
    "tip": "2026-12-11T02:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401937114",
    "tip": "2026-12-11T03:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401937115",
    "tip": "2026-12-11T03:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401937116",
    "tip": "2026-12-11T03:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401937117",
    "tip": "2026-12-11T03:30:00+00:00"
@@ -86,6 +86,54 @@
    "final": false,
    "id": "401909456",
    "tip": "2026-12-12T01:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910090",
+   "tip": "2026-12-12T22:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910091",
+   "tip": "2026-12-13T00:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910092",
+   "tip": "2026-12-13T00:30:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910093",
+   "tip": "2026-12-13T01:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910094",
+   "tip": "2026-12-13T01:30:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910095",
+   "tip": "2026-12-13T02:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910096",
+   "tip": "2026-12-13T02:30:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910097",
+   "tip": "2026-12-13T03:00:00+00:00"
   }
  ]
 }
