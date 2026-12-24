@@ -1,89 +1,54 @@
 {
- "awaiting_results": [],
- "export_hash": "1ceba963357056ff",
- "last_run": "2026-12-23T21:58:21+00:00",
- "upcoming": [
+ "awaiting_results": [
   {
-   "early": true,
-   "final": false,
-   "id": "401910172",
-   "tip": "2026-12-24T00:00:00+00:00"
-  },
-  {
-   "early": true,
-   "final": false,
-   "id": "401910173",
-   "tip": "2026-12-24T00:00:00+00:00"
-  },
-  {
-   "early": true,
-   "final": false,
-   "id": "401910174",
-   "tip": "2026-12-24T00:00:00+00:00"
-  },
-  {
-   "early": true,
-   "final": false,
    "id": "401910175",
    "tip": "2026-12-24T00:30:00+00:00"
   },
   {
-   "early": true,
-   "final": false,
    "id": "401910176",
    "tip": "2026-12-24T00:30:00+00:00"
   },
   {
-   "early": true,
-   "final": false,
    "id": "401910177",
    "tip": "2026-12-24T00:30:00+00:00"
   },
   {
-   "early": true,
-   "final": false,
    "id": "401910178",
    "tip": "2026-12-24T00:30:00+00:00"
   },
   {
-   "early": true,
-   "final": false,
    "id": "401910179",
    "tip": "2026-12-24T00:30:00+00:00"
   },
   {
-   "early": true,
-   "final": false,
    "id": "401910180",
    "tip": "2026-12-24T01:00:00+00:00"
   },
   {
-   "early": true,
-   "final": false,
    "id": "401910181",
    "tip": "2026-12-24T01:00:00+00:00"
   },
   {
-   "early": true,
-   "final": false,
    "id": "401910182",
    "tip": "2026-12-24T01:00:00+00:00"
   },
   {
-   "early": true,
-   "final": false,
    "id": "401910183",
    "tip": "2026-12-24T02:00:00+00:00"
-  },
+  }
+ ],
+ "export_hash": "133fe2b2e1f5cc54",
+ "last_run": "2026-12-24T02:38:21+00:00",
+ "upcoming": [
   {
    "early": true,
-   "final": false,
+   "final": true,
    "id": "401910184",
    "tip": "2026-12-24T03:00:00+00:00"
   },
   {
    "early": true,
-   "final": false,
+   "final": true,
    "id": "401910185",
    "tip": "2026-12-24T03:00:00+00:00"
   },
@@ -134,6 +99,36 @@
    "final": false,
    "id": "401910188",
    "tip": "2026-12-26T20:30:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910189",
+   "tip": "2026-12-26T22:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910190",
+   "tip": "2026-12-26T23:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910191",
+   "tip": "2026-12-27T00:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910192",
+   "tip": "2026-12-27T01:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910193",
+   "tip": "2026-12-27T01:00:00+00:00"
   }
  ]
 }
