@@ -1,7 +1,7 @@
 {
  "awaiting_results": [],
- "export_hash": "4045fe442c1f9b95",
- "last_run": "2026-12-24T22:53:41+00:00",
+ "export_hash": "29a72d7930f20fd4",
+ "last_run": "2026-12-25T03:05:39+00:00",
  "upcoming": [
   {
    "early": true,
@@ -22,7 +22,7 @@
    "tip": "2026-12-25T22:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401909100",
    "tip": "2026-12-26T01:00:00+00:00"
@@ -86,6 +86,72 @@
    "final": false,
    "id": "401910195",
    "tip": "2026-12-27T20:30:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910196",
+   "tip": "2026-12-27T23:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910197",
+   "tip": "2026-12-27T23:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910198",
+   "tip": "2026-12-27T23:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910199",
+   "tip": "2026-12-27T23:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910200",
+   "tip": "2026-12-27T23:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910201",
+   "tip": "2026-12-28T00:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910202",
+   "tip": "2026-12-28T00:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910203",
+   "tip": "2026-12-28T01:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910204",
+   "tip": "2026-12-28T01:30:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910205",
+   "tip": "2026-12-28T02:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910206",
+   "tip": "2026-12-28T02:00:00+00:00"
   }
  ]
 }
