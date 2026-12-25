@@ -1,25 +1,13 @@
 {
  "awaiting_results": [
   {
-   "id": "401909097",
-   "tip": "2026-12-25T17:00:00+00:00"
-  }
- ],
- "export_hash": "cedc8eb05863d8ac",
- "last_run": "2026-12-25T17:44:52+00:00",
- "upcoming": [
-  {
-   "early": true,
-   "final": false,
-   "id": "401909098",
-   "tip": "2026-12-25T19:30:00+00:00"
-  },
-  {
-   "early": true,
-   "final": false,
    "id": "401909099",
    "tip": "2026-12-25T22:00:00+00:00"
-  },
+  }
+ ],
+ "export_hash": "0065f559fa81459f",
+ "last_run": "2026-12-25T22:53:44+00:00",
+ "upcoming": [
   {
    "early": true,
    "final": false,
@@ -33,19 +21,19 @@
    "tip": "2026-12-26T03:30:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401910187",
    "tip": "2026-12-26T18:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401910188",
    "tip": "2026-12-26T20:30:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401910189",
    "tip": "2026-12-26T22:00:00+00:00"
