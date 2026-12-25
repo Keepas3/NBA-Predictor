@@ -7133,3 +7133,9 @@ game_id,season,season_type,date,tip_utc,state,completed,status_detail,home_id,aw
 401910232,2027,2,2026-12-31,2027-01-01T01:00:00+00:00,pre,False,12/31 - 8:00 PM EST,3,13,,,,False,Smoothie King Center,New Orleans,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
 401910233,2027,2,2026-12-31,2027-01-01T01:00:00+00:00,pre,False,12/31 - 8:00 PM EST,25,14,,,,False,Paycom Center,Oklahoma City,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
 401910234,2027,2,2026-12-31,2027-01-01T02:00:00+00:00,pre,False,12/31 - 9:00 PM EST,21,18,,,,False,Mortgage Matchup Center,Phoenix,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
+401910235,2027,2,2027-01-01,2027-01-01T22:00:00+00:00,pre,False,1/1 - 5:00 PM EST,27,24,,,,False,Capital One Arena,Washington,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
+401910236,2027,2,2027-01-01,2027-01-02T00:30:00+00:00,pre,False,1/1 - 7:30 PM EST,8,19,,,,False,Little Caesars Arena,Detroit,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
+401910237,2027,2,2027-01-01,2027-01-02T00:30:00+00:00,pre,False,1/1 - 7:30 PM EST,28,12,,,,False,Scotiabank Arena,Toronto,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
+401910238,2027,2,2027-01-01,2027-01-02T01:00:00+00:00,pre,False,1/1 - 8:00 PM EST,15,20,,,,False,Fiserv Forum,Milwaukee,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
+401910239,2027,2,2027-01-01,2027-01-02T01:30:00+00:00,pre,False,1/1 - 8:30 PM EST,10,6,,,,False,Toyota Center (Houston),Houston,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
+401910240,2027,2,2027-01-01,2027-01-02T02:30:00+00:00,pre,False,1/1 - 9:30 PM EST,26,2,,,,False,Delta Center,Salt Lake City,,,,,,,,,,,,,,,,,,,,,,,,,,,,False
