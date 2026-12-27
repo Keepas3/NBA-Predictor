@@ -1,53 +1,38 @@
 {
- "awaiting_results": [],
- "export_hash": "f9fe8e613338716d",
- "last_run": "2026-12-27T19:46:27+00:00",
- "upcoming": [
+ "awaiting_results": [
   {
-   "early": true,
-   "final": false,
-   "id": "401910195",
-   "tip": "2026-12-27T20:30:00+00:00"
-  },
-  {
-   "early": true,
-   "final": false,
    "id": "401910196",
    "tip": "2026-12-27T23:00:00+00:00"
   },
   {
-   "early": true,
-   "final": false,
    "id": "401910197",
    "tip": "2026-12-27T23:00:00+00:00"
   },
   {
-   "early": true,
-   "final": false,
    "id": "401910198",
    "tip": "2026-12-27T23:00:00+00:00"
   },
   {
-   "early": true,
-   "final": false,
    "id": "401910199",
    "tip": "2026-12-27T23:00:00+00:00"
   },
   {
-   "early": true,
-   "final": false,
    "id": "401910200",
    "tip": "2026-12-27T23:00:00+00:00"
-  },
+  }
+ ],
+ "export_hash": "2b2063d4468f299d",
+ "last_run": "2026-12-27T23:52:05+00:00",
+ "upcoming": [
   {
    "early": true,
-   "final": false,
+   "final": true,
    "id": "401910201",
    "tip": "2026-12-28T00:00:00+00:00"
   },
   {
    "early": true,
-   "final": false,
+   "final": true,
    "id": "401910202",
    "tip": "2026-12-28T00:00:00+00:00"
   },
