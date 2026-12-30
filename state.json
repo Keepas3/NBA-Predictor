@@ -1,7 +1,7 @@
 {
  "awaiting_results": [],
- "export_hash": "33ca0a0f205b0fda",
- "last_run": "2026-12-30T15:08:47+00:00",
+ "export_hash": "1836976953a1ac7f",
+ "last_run": "2026-12-30T21:23:02+00:00",
  "upcoming": [
   {
    "early": true,
@@ -40,31 +40,31 @@
    "tip": "2026-12-31T03:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401910226",
    "tip": "2026-12-31T18:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401910227",
    "tip": "2026-12-31T20:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401910228",
    "tip": "2026-12-31T20:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401910229",
    "tip": "2026-12-31T20:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401910230",
    "tip": "2026-12-31T21:00:00+00:00"
@@ -128,6 +128,12 @@
    "final": false,
    "id": "401910240",
    "tip": "2027-01-02T02:30:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910241",
+   "tip": "2027-01-02T18:00:00+00:00"
   }
  ]
 }
