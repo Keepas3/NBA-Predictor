@@ -1,41 +1,28 @@
 {
- "awaiting_results": [],
- "export_hash": "1836976953a1ac7f",
- "last_run": "2026-12-30T21:23:02+00:00",
- "upcoming": [
+ "awaiting_results": [
   {
-   "early": true,
-   "final": false,
-   "id": "401910220",
-   "tip": "2026-12-31T00:00:00+00:00"
-  },
-  {
-   "early": true,
-   "final": false,
    "id": "401910221",
    "tip": "2026-12-31T00:30:00+00:00"
   },
   {
-   "early": true,
-   "final": false,
    "id": "401910222",
    "tip": "2026-12-31T01:00:00+00:00"
   },
   {
-   "early": true,
-   "final": false,
    "id": "401910223",
    "tip": "2026-12-31T02:00:00+00:00"
   },
   {
-   "early": true,
-   "final": false,
    "id": "401910224",
    "tip": "2026-12-31T02:00:00+00:00"
-  },
+  }
+ ],
+ "export_hash": "bf335587271bb28f",
+ "last_run": "2026-12-31T02:42:04+00:00",
+ "upcoming": [
   {
    "early": true,
-   "final": false,
+   "final": true,
    "id": "401910225",
    "tip": "2026-12-31T03:00:00+00:00"
   },
@@ -70,25 +57,25 @@
    "tip": "2026-12-31T21:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401910231",
    "tip": "2026-12-31T23:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401910232",
    "tip": "2027-01-01T01:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401910233",
    "tip": "2027-01-01T01:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401910234",
    "tip": "2027-01-01T02:00:00+00:00"
@@ -134,6 +121,54 @@
    "final": false,
    "id": "401910241",
    "tip": "2027-01-02T18:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910242",
+   "tip": "2027-01-02T22:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910243",
+   "tip": "2027-01-03T00:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910244",
+   "tip": "2027-01-03T00:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910245",
+   "tip": "2027-01-03T00:30:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910246",
+   "tip": "2027-01-03T01:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910247",
+   "tip": "2027-01-03T01:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910248",
+   "tip": "2027-01-03T01:30:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910249",
+   "tip": "2027-01-03T02:00:00+00:00"
   }
  ]
 }
