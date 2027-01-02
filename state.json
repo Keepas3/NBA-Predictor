@@ -1,43 +1,8 @@
 {
- "awaiting_results": [
-  {
-   "id": "401910235",
-   "tip": "2027-01-01T22:00:00+00:00"
-  }
- ],
- "export_hash": "1f7a30a2291d4c8c",
- "last_run": "2027-01-01T23:36:21+00:00",
+ "awaiting_results": [],
+ "export_hash": "059d31b89b7f319a",
+ "last_run": "2027-01-02T06:11:16+00:00",
  "upcoming": [
-  {
-   "early": true,
-   "final": false,
-   "id": "401910236",
-   "tip": "2027-01-02T00:30:00+00:00"
-  },
-  {
-   "early": true,
-   "final": false,
-   "id": "401910237",
-   "tip": "2027-01-02T00:30:00+00:00"
-  },
-  {
-   "early": true,
-   "final": false,
-   "id": "401910238",
-   "tip": "2027-01-02T01:00:00+00:00"
-  },
-  {
-   "early": true,
-   "final": false,
-   "id": "401910239",
-   "tip": "2027-01-02T01:30:00+00:00"
-  },
-  {
-   "early": true,
-   "final": false,
-   "id": "401910240",
-   "tip": "2027-01-02T02:30:00+00:00"
-  },
   {
    "early": true,
    "final": false,
@@ -51,49 +16,49 @@
    "tip": "2027-01-02T22:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401910243",
    "tip": "2027-01-03T00:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401910244",
    "tip": "2027-01-03T00:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401910245",
    "tip": "2027-01-03T00:30:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401910246",
    "tip": "2027-01-03T01:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401910247",
    "tip": "2027-01-03T01:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401910248",
    "tip": "2027-01-03T01:30:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401910249",
    "tip": "2027-01-03T02:00:00+00:00"
   },
   {
-   "early": false,
+   "early": true,
    "final": false,
    "id": "401910250",
    "tip": "2027-01-03T03:00:00+00:00"
@@ -145,6 +110,42 @@
    "final": false,
    "id": "401910258",
    "tip": "2027-01-04T01:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910259",
+   "tip": "2027-01-05T00:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910260",
+   "tip": "2027-01-05T00:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910261",
+   "tip": "2027-01-05T01:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910262",
+   "tip": "2027-01-05T02:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910263",
+   "tip": "2027-01-05T02:00:00+00:00"
+  },
+  {
+   "early": false,
+   "final": false,
+   "id": "401910264",
+   "tip": "2027-01-05T03:00:00+00:00"
   }
  ]
 }
